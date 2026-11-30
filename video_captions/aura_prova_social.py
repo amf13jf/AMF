@@ -13,7 +13,6 @@ DYN_MAX_HOLD = 1.0  # segundos que um bloco fica na tela depois da última palav
 # Legenda dinâmica (Outfit Bold): cada bloco é uma lista de linhas
 # (papel, alinhamento, [(início, palavra), ...]). Papéis: "n" normal,
 # "s" pequena, "b" grande. Alinhamento dentro do bloco: "l", "c" ou "r".
-# 17,9s - 20,3s: fala do seu Paulo sem legenda (áudio confuso, a confirmar).
 DYNAMIC_CHUNKS = [
     [("s", "l", [(0.00, "Três"), (0.40, "implantes")]),
      ("b", "l", [(1.02, "sem"), (2.04, "nenhuma"), (2.62, "dor.")])],
@@ -30,10 +29,13 @@ DYNAMIC_CHUNKS = [
      ("b", "l", [(9.76, "três"), (10.06, "implantes")])],
     [("b", "c", [(10.82, "sem"), (11.84, "nenhuma"), (12.38, "dor,")])],
     [("b", "c", [(12.92, "absolutamente.")])],
-    [("n", "c", [(14.66, "Vocês"), (14.88, "são"), (15.14, "convidados")])],
-    [("n", "c", [(15.66, "a"), (15.90, "ver,")])],
-    [("s", "l", [(16.32, "tá")]),
-     ("b", "l", [(16.88, "sentindo"), (17.26, "dor"), (17.62, "aí?")])],
+    [("n", "c", [(14.66, "Vocês"), (14.88, "estão"), (15.14, "convidados")])],
+    [("n", "c", [(15.66, "a"), (15.90, "vir,"), (16.05, "hein?")])],
+    [("s", "l", [(16.40, "Tá")]),
+     ("b", "l", [(16.86, "sentindo"), (17.30, "dor"), (17.62, "aí?")])],
+    [("s", "l", [(17.96, "Porque")]),
+     ("b", "l", [(18.08, "quer.")])],
+    [("b", "c", [(19.12, "Vem"), (19.58, "pra"), (19.76, "cá.")])],
     [("n", "c", [(20.62, "Então"), (20.78, "fica"), (20.96, "o")])],
     [("n", "c", [(21.10, "recado"), (21.48, "pra")])],
     [("n", "c", [(21.66, "você"), (22.00, "que")])],
