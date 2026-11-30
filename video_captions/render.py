@@ -279,6 +279,10 @@ def draw_dynamic(canvas, t):
         for cut in getattr(script, "CAMERA", {}).get("cuts", []):
             if start < cut < nxt:  # não atravessa o corte para o próximo plano
                 nxt = cut
+        hold = getattr(script, "DYN_MAX_HOLD", None)
+        if hold:  # não fica parada em cima de fala sem legenda
+            last = max(ws for _, _, words in chunk for ws, _ in words)
+            nxt = min(nxt, last + hold)
         if not (start <= t < nxt):
             continue
         layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
