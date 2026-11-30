@@ -1,0 +1,9 @@
+[0:v]scale=1080:1920:flags=lanczos,setsar=1,fps=30[base];
+[1:v]split=3[s1][s2][s3];
+[s1]trim=7.5:12.5,setpts=PTS-STARTPTS+11.1/TB,fps=30,scale=1080:1920,setsar=1[o1];
+[s2]trim=0.5:4.0,setpts=PTS-STARTPTS+27.9/TB,fps=30,scale=1080:1920,setsar=1[o2];
+[s3]trim=13.4:17.4,setpts=PTS-STARTPTS+36.3/TB,fps=30,scale=1080:1920,setsar=1[o3];
+[base][o1]overlay=eof_action=pass[v1];
+[v1][o2]overlay=eof_action=pass[v2];
+[v2][o3]overlay=eof_action=pass,ass=subs.ass:fontsdir=/root/.fonts,format=yuv420p[v];
+[0:a]highpass=f=70,loudnorm=I=-15:TP=-1.5:LRA=11[a]

@@ -1,0 +1,84 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Main,Montserrat ExtraBold,91,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,5,40,40,0,1
+Style: Shadow,Montserrat ExtraBold,91,&H59000000,&H59000000,&H59000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,5,40,40,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.93,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(90,90)\fscx94\fscy94\t(0,140,\fscx100\fscy100)}Eu sou a Cintia,
+Dialogue: 1,0:00:00.00,0:00:00.93,Main,,0,0,0,,{\pos(540,1160)\fad(90,90)\fscx94\fscy94\t(0,140,\fscx100\fscy100)}Eu sou a Cintia,
+Dialogue: 0,0:00:00.93,0:00:02.19,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(90,90)\fscx94\fscy94\t(0,140,\fscx100\fscy100)}mãe do Nikolas.
+Dialogue: 1,0:00:00.93,0:00:02.19,Main,,0,0,0,,{\pos(540,1160)\fad(90,90)\fscx94\fscy94\t(0,140,\fscx100\fscy100)}mãe do Nikolas.
+Dialogue: 0,0:00:02.19,0:00:03.04,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(90,90)\fscx94\fscy94\t(0,140,\fscx100\fscy100)}O Nikolas começou
+Dialogue: 1,0:00:02.19,0:00:03.04,Main,,0,0,0,,{\pos(540,1160)\fad(90,90)\fscx94\fscy94\t(0,140,\fscx100\fscy100)}O Nikolas começou
+Dialogue: 0,0:00:03.04,0:00:05.38,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(90,90)\fscx94\fscy94\t(0,140,\fscx100\fscy100)}em janeiro de 2025.
+Dialogue: 1,0:00:03.04,0:00:05.38,Main,,0,0,0,,{\pos(540,1160)\fad(90,90)\fscx94\fscy94\t(0,140,\fscx100\fscy100)}em janeiro de 2025.
+Dialogue: 0,0:00:05.38,0:00:06.99,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(90,90)\fscx94\fscy94\t(0,140,\fscx100\fscy100)}No início ele tinha medo.
+Dialogue: 1,0:00:05.38,0:00:06.99,Main,,0,0,0,,{\pos(540,1160)\fad(90,90)\fscx94\fscy94\t(0,140,\fscx100\fscy100)}No início ele tinha medo.
+Dialogue: 0,0:00:06.99,0:00:08.04,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(90,90)\fscx94\fscy94\t(0,140,\fscx100\fscy100)}Ele tinha medo,
+Dialogue: 1,0:00:06.99,0:00:08.04,Main,,0,0,0,,{\pos(540,1160)\fad(90,90)\fscx94\fscy94\t(0,140,\fscx100\fscy100)}Ele tinha medo,
+Dialogue: 0,0:00:08.04,0:00:08.65,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(90,90)\fscx94\fscy94\t(0,140,\fscx100\fscy100)}ele não queria entrar
+Dialogue: 1,0:00:08.04,0:00:08.65,Main,,0,0,0,,{\pos(540,1160)\fad(90,90)\fscx94\fscy94\t(0,140,\fscx100\fscy100)}ele não queria entrar
+Dialogue: 0,0:00:08.65,0:00:09.48,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(90,90)\fscx94\fscy94\t(0,140,\fscx100\fscy100)}na água,
+Dialogue: 1,0:00:08.65,0:00:09.48,Main,,0,0,0,,{\pos(540,1160)\fad(90,90)\fscx94\fscy94\t(0,140,\fscx100\fscy100)}na água,
+Dialogue: 0,0:00:09.48,0:00:11.14,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(90,90)\fscx94\fscy94\t(0,140,\fscx100\fscy100)}aquele desespero.
+Dialogue: 1,0:00:09.48,0:00:11.14,Main,,0,0,0,,{\pos(540,1160)\fad(90,90)\fscx94\fscy94\t(0,140,\fscx100\fscy100)}aquele desespero.
+Dialogue: 0,0:00:11.14,0:00:12.28,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(90,90)\fscx94\fscy94\t(0,140,\fscx100\fscy100)}Depois ele não queria
+Dialogue: 1,0:00:11.14,0:00:12.28,Main,,0,0,0,,{\pos(540,1160)\fad(90,90)\fscx94\fscy94\t(0,140,\fscx100\fscy100)}Depois ele não queria
+Dialogue: 0,0:00:12.28,0:00:14.17,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(90,90)\fscx94\fscy94\t(0,140,\fscx100\fscy100)}mais saber de sair.
+Dialogue: 1,0:00:12.28,0:00:14.17,Main,,0,0,0,,{\pos(540,1160)\fad(90,90)\fscx94\fscy94\t(0,140,\fscx100\fscy100)}mais saber de sair.
+Dialogue: 0,0:00:14.17,0:00:14.71,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(90,90)\fscx94\fscy94\t(0,140,\fscx100\fscy100)}Agora,
+Dialogue: 1,0:00:14.17,0:00:14.71,Main,,0,0,0,,{\pos(540,1160)\fad(90,90)\fscx94\fscy94\t(0,140,\fscx100\fscy100)}Agora,
+Dialogue: 0,0:00:14.71,0:00:15.56,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(90,90)\fscx94\fscy94\t(0,140,\fscx100\fscy100)}pergunta se quer sair
+Dialogue: 1,0:00:14.71,0:00:15.56,Main,,0,0,0,,{\pos(540,1160)\fad(90,90)\fscx94\fscy94\t(0,140,\fscx100\fscy100)}pergunta se quer sair
+Dialogue: 0,0:00:15.56,0:00:16.14,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(90,90)\fscx94\fscy94\t(0,140,\fscx100\fscy100)}da natação.
+Dialogue: 1,0:00:15.56,0:00:16.14,Main,,0,0,0,,{\pos(540,1160)\fad(90,90)\fscx94\fscy94\t(0,140,\fscx100\fscy100)}da natação.
+Dialogue: 0,0:00:16.14,0:00:17.22,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(90,90)\fscx94\fscy94\t(0,140,\fscx100\fscy100)}Não quer de
+Dialogue: 1,0:00:16.14,0:00:17.22,Main,,0,0,0,,{\pos(540,1160)\fad(90,90)\fscx94\fscy94\t(0,140,\fscx100\fscy100)}Não quer de
+Dialogue: 0,0:00:17.22,0:00:18.26,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(90,90)\fscx94\fscy94\t(0,140,\fscx100\fscy100)}jeito nenhum.
+Dialogue: 1,0:00:17.22,0:00:18.26,Main,,0,0,0,,{\pos(540,1160)\fad(90,90)\fscx94\fscy94\t(0,140,\fscx100\fscy100)}jeito nenhum.
+Dialogue: 0,0:00:18.26,0:00:18.91,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(90,90)\fscx94\fscy94\t(0,140,\fscx100\fscy100)}Ajudou muito
+Dialogue: 1,0:00:18.26,0:00:18.91,Main,,0,0,0,,{\pos(540,1160)\fad(90,90)\fscx94\fscy94\t(0,140,\fscx100\fscy100)}Ajudou muito
+Dialogue: 0,0:00:18.91,0:00:20.25,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(90,90)\fscx94\fscy94\t(0,140,\fscx100\fscy100)}na respiração dele,
+Dialogue: 1,0:00:18.91,0:00:20.25,Main,,0,0,0,,{\pos(540,1160)\fad(90,90)\fscx94\fscy94\t(0,140,\fscx100\fscy100)}na respiração dele,
+Dialogue: 0,0:00:20.25,0:00:20.56,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(90,90)\fscx94\fscy94\t(0,140,\fscx100\fscy100)}porque foi
+Dialogue: 1,0:00:20.25,0:00:20.56,Main,,0,0,0,,{\pos(540,1160)\fad(90,90)\fscx94\fscy94\t(0,140,\fscx100\fscy100)}porque foi
+Dialogue: 0,0:00:20.56,0:00:21.18,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(90,90)\fscx94\fscy94\t(0,140,\fscx100\fscy100)}um dos motivos
+Dialogue: 1,0:00:20.56,0:00:21.18,Main,,0,0,0,,{\pos(540,1160)\fad(90,90)\fscx94\fscy94\t(0,140,\fscx100\fscy100)}um dos motivos
+Dialogue: 0,0:00:21.18,0:00:22.10,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(90,90)\fscx94\fscy94\t(0,140,\fscx100\fscy100)}de eu ter colocado ele
+Dialogue: 1,0:00:21.18,0:00:22.10,Main,,0,0,0,,{\pos(540,1160)\fad(90,90)\fscx94\fscy94\t(0,140,\fscx100\fscy100)}de eu ter colocado ele
+Dialogue: 0,0:00:22.10,0:00:22.90,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(90,90)\fscx94\fscy94\t(0,140,\fscx100\fscy100)}na natação,
+Dialogue: 1,0:00:22.10,0:00:22.90,Main,,0,0,0,,{\pos(540,1160)\fad(90,90)\fscx94\fscy94\t(0,140,\fscx100\fscy100)}na natação,
+Dialogue: 0,0:00:22.90,0:00:23.71,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(90,90)\fscx94\fscy94\t(0,140,\fscx100\fscy100)}foi a questão
+Dialogue: 1,0:00:22.90,0:00:23.71,Main,,0,0,0,,{\pos(540,1160)\fad(90,90)\fscx94\fscy94\t(0,140,\fscx100\fscy100)}foi a questão
+Dialogue: 0,0:00:23.71,0:00:24.80,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(90,90)\fscx94\fscy94\t(0,140,\fscx100\fscy100)}da respiração.
+Dialogue: 1,0:00:23.71,0:00:24.80,Main,,0,0,0,,{\pos(540,1160)\fad(90,90)\fscx94\fscy94\t(0,140,\fscx100\fscy100)}da respiração.
+Dialogue: 0,0:00:25.49,0:00:27.31,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(90,90)\fscx94\fscy94\t(0,140,\fscx100\fscy100)}Porque ele estava dando
+Dialogue: 1,0:00:25.49,0:00:27.31,Main,,0,0,0,,{\pos(540,1160)\fad(90,90)\fscx94\fscy94\t(0,140,\fscx100\fscy100)}Porque ele estava dando
+Dialogue: 0,0:00:27.31,0:00:28.00,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(90,90)\fscx94\fscy94\t(0,140,\fscx100\fscy100)}muita crise
+Dialogue: 1,0:00:27.31,0:00:28.00,Main,,0,0,0,,{\pos(540,1160)\fad(90,90)\fscx94\fscy94\t(0,140,\fscx100\fscy100)}muita crise
+Dialogue: 0,0:00:28.00,0:00:29.69,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(90,90)\fscx94\fscy94\t(0,140,\fscx100\fscy100)}e ajudou muito.
+Dialogue: 1,0:00:28.00,0:00:29.69,Main,,0,0,0,,{\pos(540,1160)\fad(90,90)\fscx94\fscy94\t(0,140,\fscx100\fscy100)}e ajudou muito.
+Dialogue: 0,0:00:29.69,0:00:30.66,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(90,90)\fscx94\fscy94\t(0,140,\fscx100\fscy100)}Ele não tem tido
+Dialogue: 1,0:00:29.69,0:00:30.66,Main,,0,0,0,,{\pos(540,1160)\fad(90,90)\fscx94\fscy94\t(0,140,\fscx100\fscy100)}Ele não tem tido
+Dialogue: 0,0:00:30.66,0:00:31.53,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(90,90)\fscx94\fscy94\t(0,140,\fscx100\fscy100)}tanta crise.
+Dialogue: 1,0:00:30.66,0:00:31.53,Main,,0,0,0,,{\pos(540,1160)\fad(90,90)\fscx94\fscy94\t(0,140,\fscx100\fscy100)}tanta crise.
+Dialogue: 0,0:00:33.06,0:00:33.97,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(90,90)\fscx94\fscy94\t(0,140,\fscx100\fscy100)}Nossa,
+Dialogue: 1,0:00:33.06,0:00:33.97,Main,,0,0,0,,{\pos(540,1160)\fad(90,90)\fscx94\fscy94\t(0,140,\fscx100\fscy100)}Nossa,
+Dialogue: 0,0:00:33.97,0:00:35.13,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(90,90)\fscx94\fscy94\t(0,140,\fscx100\fscy100)}é outra criança.
+Dialogue: 1,0:00:33.97,0:00:35.13,Main,,0,0,0,,{\pos(540,1160)\fad(90,90)\fscx94\fscy94\t(0,140,\fscx100\fscy100)}é outra criança.
+Dialogue: 0,0:00:35.13,0:00:35.76,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(90,90)\fscx94\fscy94\t(0,140,\fscx100\fscy100)}Outra criança,
+Dialogue: 1,0:00:35.13,0:00:35.76,Main,,0,0,0,,{\pos(540,1160)\fad(90,90)\fscx94\fscy94\t(0,140,\fscx100\fscy100)}Outra criança,
+Dialogue: 0,0:00:35.76,0:00:37.14,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(90,90)\fscx94\fscy94\t(0,140,\fscx100\fscy100)}quando sai do colégio
+Dialogue: 1,0:00:35.76,0:00:37.14,Main,,0,0,0,,{\pos(540,1160)\fad(90,90)\fscx94\fscy94\t(0,140,\fscx100\fscy100)}quando sai do colégio
+Dialogue: 0,0:00:37.14,0:00:39.02,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(90,90)\fscx94\fscy94\t(0,140,\fscx100\fscy100)}e fala assim: tem natação.
+Dialogue: 1,0:00:37.14,0:00:39.02,Main,,0,0,0,,{\pos(540,1160)\fad(90,90)\fscx94\fscy94\t(0,140,\fscx100\fscy100)}e fala assim: tem natação.
+Dialogue: 0,0:00:39.02,0:00:39.67,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(90,90)\fscx94\fscy94\t(0,140,\fscx100\fscy100)}Eba!
+Dialogue: 1,0:00:39.02,0:00:39.67,Main,,0,0,0,,{\pos(540,1160)\fad(90,90)\fscx94\fscy94\t(0,140,\fscx100\fscy100)}Eba!
