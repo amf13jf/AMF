@@ -621,6 +621,10 @@ def draw_icon(layer, phase, t, t_in, t_out):
         draw_object(layer, sprite(), t, s, a)
     if "spot" in phase:
         draw_caries_spot(layer, t, phase["spot"], s, a)
+    if "badge" in phase:  # selo ✗/✓ no canto do ícone, na hora da palavra-chave
+        bt = phase["badge"][1]
+        draw_check(layer, CIRCLE_C[0] + 150, CIRCLE_C[1] + 140, bt, t, r=48,
+                   cross=phase["badge"][0] == "cross")
 
 
 def draw_signals(layer, m, t):
