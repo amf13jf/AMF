@@ -8,13 +8,8 @@ PW=(W-2*G)//3
 def grade(img):
     a=np.asarray(img).astype(np.float32)/255
     l=(0.3*a[...,0]+0.59*a[...,1]+0.11*a[...,2])[...,None]
-    des=l+(a-l)*0.62
-    lc=np.clip((l-0.04)/0.96,0,1)**1.12
-    sh=np.array([0.10,0.06,0.035]); mid=np.array([0.55,0.36,0.22]); hi=np.array([1.0,0.90,0.76])
-    gm=np.where(lc<0.5, sh+(mid-sh)*(lc/0.5), mid+(hi-mid)*((lc-0.5)/0.5))
-    out=des*0.45+gm*0.55
-    out=out*np.array([1.04,0.98,0.88])
-    out=np.clip(out,0,1)**1.12*0.9
+    out=l+(a-l)*1.08                      # keep natural colours, tiny boost
+    out=np.clip((out-0.5)*1.08+0.5,0,1)  # gentle contrast
     return Image.fromarray((out.clip(0,1)*255).astype(np.uint8))
 sess=new_session('u2net_human_seg')
 canvas=Image.new('RGB',(W,H),(10,7,5)); maskc=Image.new('L',(W,H),0)
@@ -40,7 +35,7 @@ for k,(f,cx,mode,cut) in enumerate(panels):
 # global darkening / vignette
 a=np.asarray(canvas).astype(np.float32)/255
 yy=np.linspace(0,1,H)[:,None]; xx=np.linspace(-1,1,W)[None,:]
-topdark=np.clip(0.40+(yy/0.55)*0.60,0,1); vig=1-0.40*np.clip(((xx**2)*0.9+((yy-0.45)*1.6)**2)-0.25,0,1)
+topdark=np.clip(0.50+(yy/0.50)*0.50,0,1); vig=1-0.25*np.clip(((xx**2)*0.9+((yy-0.45)*1.6)**2)-0.25,0,1)
 a=a*(topdark*vig)[...,None]
 base=Image.fromarray((a.clip(0,1)*255).astype(np.uint8)).convert('RGBA')
 big=Image.open('capa-big.png'); top=Image.open('capa-top.png')
