@@ -129,7 +129,7 @@ DYNAMIC_CHUNKS = [
      ("b", "l", [(58.86, "Aura.")])],
     [("n", "c", [(59.50, "Além"), (59.72, "dela"), (59.92, "de")])],
     [("n", "c", [(60.06, "me"), (60.10, "explicar"), (60.34, "tudo")])],
-    [("n", "c", [(60.70, "no"), (60.86, "consultório,")])],
+    [("n", "c", [(60.70, "na"), (60.86, "consulta,")])],
     [("n", "c", [(61.46, "ela"), (61.56, "dá")])],
     [("s", "l", [(61.70, "várias")]),
      ("b", "l", [(62.10, "dicas")])],
@@ -147,7 +147,7 @@ DYNAMIC_CHUNKS = [
     [("n", "c", [(74.18, "Vem"), (74.54, "pra"), (74.66, "cá")])],
     [("n", "c", [(74.80, "logo"), (75.04, "que"), (75.20, "eu")])],
     [("n", "c", [(75.28, "te"), (75.34, "conto"), (75.64, "aqui,")])],
-    [("n", "c", [(75.82, "moleque.")])],
+    [("n", "c", [(75.82, "mulher.")])],
 ]
 
 # "Me passa o Instagram dela que eu vou seguir agora." / "Segue aí, é @auraodontologiahumanizada."
