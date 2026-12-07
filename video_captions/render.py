@@ -1144,7 +1144,75 @@ def draw_verdict(canvas, m, t):
     paste(canvas, with_alpha(img, alpha), x, y)
 
 
-OVERLAY_KINDS = {"chat": draw_chat, "question": draw_question, "verdict": draw_verdict}
+@lru_cache(maxsize=None)
+def follow_card_images(before, after, width):
+    """Prints do perfil (antes/depois de seguir) com cantos arredondados, na largura do cartão."""
+    out = []
+    for name in (before, after):
+        img = Image.open(os.path.join(HERE, "assets", name)).convert("RGBA")
+        h = int(img.height * width / img.width)
+        img = img.resize((width, h), Image.LANCZOS)
+        mask = Image.new("L", (width * SS, h * SS), 0)
+        ImageDraw.Draw(mask).rounded_rectangle([0, 0, width * SS - 1, h * SS - 1], radius=44 * SS,
+                                               fill=255)
+        img.putalpha(mask.resize((width, h), Image.LANCZOS))
+        out.append(img)
+    return out
+
+
+def draw_follow_card(canvas, m, t):
+    """Print do Instagram que entra, um dedo toca em “Seguir” e o botão vira “Seguindo”."""
+    t0, t1, tap = m["start"], m["end"], m["tap"]
+    width = m.get("width", 980)
+    before, after = follow_card_images(m["before"], m["after"], width)
+    k_in = ease_out_back((t - t0) / 0.45, 1.3)
+    k_out = ease_in_out((t - (t1 - 0.3)) / 0.3)
+    alpha = clamp((t - t0) / 0.2) * (1 - k_out)
+    if alpha <= 0:
+        return
+    card = (after if t >= tap else before).copy()
+    # botão “Seguir” no print original (x0, y0, x1, y1), escalado para a largura do cartão
+    sc = width / m.get("src_width", 1206)
+    bx0, by0, bx1, by1 = [v * sc for v in m["button"]]
+    bcx, bcy = (bx0 + bx1) / 2, (by0 + by1) / 2
+    if 0 <= t - tap < 0.18:  # o botão “afunda” no toque
+        pk = math.sin(math.pi * (t - tap) / 0.18)
+        region = card.crop((int(bx0), int(by0), int(bx1), int(by1)))
+        small = scaled(region, 1 - 0.06 * pk)
+        card.paste((12, 16, 20, 255), (int(bx0), int(by0), int(bx1), int(by1)))
+        card.alpha_composite(small, (int(bcx - small.width / 2), int(bcy - small.height / 2)))
+    # dedo (marcador de toque) chegando ao botão
+    k_move = ease_in_out((t - (tap - 0.6)) / 0.5)
+    if t >= tap - 0.75 and t < tap + 0.6:
+        fx = bcx + (1 - k_move) * 260
+        fy = bcy + (1 - k_move) * 220
+        press = 1 - 0.25 * math.sin(math.pi * clamp((t - tap + 0.05) / 0.2))
+        r = 34 * press
+        fade = clamp((t - (tap - 0.75)) / 0.15) * (1 - clamp((t - tap - 0.3) / 0.3))
+        dot = Image.new("RGBA", card.size, (0, 0, 0, 0))
+        dd = ImageDraw.Draw(dot)
+        dd.ellipse([fx - r, fy - r, fx + r, fy + r], fill=(255, 255, 255, int(170 * fade)),
+                   outline=(255, 255, 255, int(235 * fade)), width=3)
+        if t >= tap:  # onda do toque
+            rk = clamp((t - tap) / 0.45)
+            rr = 34 + rk * 70
+            dd.ellipse([bcx - rr, bcy - rr, bcx + rr, bcy + rr],
+                       outline=(255, 255, 255, int(200 * (1 - rk))), width=4)
+        card.alpha_composite(dot)
+    cs = 0.9 + 0.1 * min(k_in, 1.05) - 0.05 * k_out
+    card = scaled(card, cs)
+    sh = Image.new("RGBA", (card.width + 120, card.height + 120), (0, 0, 0, 0))
+    ImageDraw.Draw(sh).rounded_rectangle([60, 76, 60 + card.width, 76 + card.height], radius=44,
+                                         fill=(0, 0, 0, 150))
+    sh = sh.filter(ImageFilter.GaussianBlur(28))
+    x = (W - card.width) / 2
+    y = m.get("y", H / 2) - card.height / 2 + (1 - min(k_in, 1)) * 80 + k_out * 40
+    paste(canvas, with_alpha(sh, alpha), x - 60, y - 60)
+    paste(canvas, with_alpha(card, alpha), x, y)
+
+
+OVERLAY_KINDS = {"chat": draw_chat, "question": draw_question, "verdict": draw_verdict,
+                 "follow_card": draw_follow_card}
 
 
 def draw_motion(canvas, t):

@@ -89,3 +89,9 @@ com a trilha abaixando sozinha quando há voz:
 ```bash
 python -m video_captions.sound video_legendado.mp4 saida.mp4 --script aura_1109
 ```
+
+Para o cartão “seguir” do Instagram (print do perfil com o botão animado):
+
+```bash
+python video_captions/tools/ig_follow_assets.py print.jpg video_captions/assets
+```

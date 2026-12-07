@@ -100,6 +100,67 @@ def ep_note(freq, dur, vel):
     return vel * tone * trem * env_adsr(n, 0.008, 1.1)
 
 
+FRIENDS_CHORDS = [  # Fmaj7, Dm7, Bbmaj7, C (bem leve, “bate-papo”)
+    [41, 53, 57, 60, 64],
+    [38, 53, 57, 60, 62],
+    [34, 50, 53, 57, 62],
+    [36, 52, 55, 60, 64],
+]
+
+
+def pluck(freq, dur, vel):
+    """Nota “beliscada” (tipo marimba/pizzicato): ataque rápido e decaimento curto."""
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    tone = np.sin(2 * np.pi * freq * t) + 0.25 * np.sin(2 * np.pi * 2 * freq * t) * np.exp(-t / 0.08)
+    return vel * tone * env_adsr(n, 0.004, 0.28)
+
+
+def music_friends(duration, bpm=104):
+    """Trilha leve de conversa: plucks saltitantes, baixo curto e estalos de dedo."""
+    n = int(duration * SR)
+    beat = 60 / bpm
+    bar = 4 * beat
+    mix = np.zeros(n + SR * 3)
+
+    def add(sig, at):
+        i = int(at * SR)
+        if i < len(mix):
+            mix[i:i + len(sig)] += sig[:len(mix) - i]
+
+    pattern = [(0, 2), (0.75, 3), (1.5, 4), (2, 3), (2.5, 2), (3, 4), (3.5, 3)]
+    for b in range(int(np.ceil(duration / bar)) + 1):
+        chord = FRIENDS_CHORDS[b % len(FRIENDS_CHORDS)]
+        t0 = b * bar
+        for at, idx in pattern:
+            add(pluck(midi_hz(chord[idx] + 12), 0.6, 0.07), t0 + at * beat)
+        for k in (0, 1.5, 2, 3.5):  # baixo saltitante
+            bn = int(beat * 0.6 * SR)
+            bt = np.arange(bn) / SR
+            add(0.14 * np.sin(2 * np.pi * midi_hz(chord[0]) * bt) * env_adsr(bn, 0.005, 0.15),
+                t0 + k * beat)
+        for k in (1, 3):  # estalo de dedo nos tempos 2 e 4
+            sn = int(0.05 * SR)
+            snap = rng.standard_normal(sn) * np.exp(-np.arange(sn) / (0.006 * SR))
+            add(lowpass(snap, 4500) * 0.09, t0 + k * beat)
+        pn = int(bar * SR)
+        pt = np.arange(pn) / SR
+        pad = sum(np.sin(2 * np.pi * midi_hz(nt) * pt) for nt in chord[1:4])
+        add(pad * np.minimum(1, pt / 0.5) * np.minimum(1, (pn / SR - pt) / 0.4) * 0.012, t0)
+    mix = reverb(mix[:n], seconds=1.4, wet=0.18)
+    t = np.arange(n) / SR
+    mix *= np.minimum(1, t / 0.8) * np.minimum(1, (duration - t) / 1.5)
+    return mix / (np.abs(mix).max() + 1e-9) * 0.8
+
+
+def tap_click():
+    """Clique curto de toque na tela (para o botão “Seguir”)."""
+    n = int(0.06 * SR)
+    t = np.arange(n) / SR
+    s = (np.sin(2 * np.pi * 1800 * t) * 0.6 + rng.standard_normal(n) * 0.3) * np.exp(-t / 0.008)
+    return s / np.abs(s).max()
+
+
 def music(duration, bpm=84):
     n = int(duration * SR)
     beat = 60 / bpm
@@ -179,11 +240,16 @@ def main():
         w = whoosh(length, gain=gain)
         i = int((t - 0.62 * length) * SR)  # o pico cai em cima do corte
         sfx[max(0, i):i + len(w)] += w[max(0, -i):]
+    for t in getattr(script, "SFX_TAPS", []):
+        c = tap_click() * 0.7
+        i = int(t * SR)
+        sfx[i:i + len(c)] += c[:max(0, len(sfx) - i)]
     sfx = sfx[:int(duration * SR)]
 
     with tempfile.TemporaryDirectory() as tmp:
         mpath, spath = os.path.join(tmp, "music.wav"), os.path.join(tmp, "sfx.wav")
-        write_wav(mpath, music(duration))
+        style = getattr(script, "MUSIC_STYLE", "calm")
+        write_wav(mpath, music_friends(duration) if style == "friends" else music(duration))
         write_wav(spath, sfx)
         fc = (f"[1:a]volume={args.music_db}dB[m];"
               "[0:a]asplit=2[v][sc];"
