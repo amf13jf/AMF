@@ -755,9 +755,14 @@ def draw_checklist(layer, m, t):
         row = Image.new("RGBA", (W, 200), (0, 0, 0, 0))
         d = ImageDraw.Draw(row)
         x = x0 + 136
+        # linha larga demais encolhe para caber na tela
+        width = sum(safe_length(font("serif_italic", 104) if w.startswith("*") else
+                                font("sans_reg", 72), (w[1:] if w.startswith("*") else w) + " ")
+                    for _, w in item)
+        k_fit = min(1.0, (W - 60 - (150 + 136)) / width)
         for _, word in item:
             key = word.startswith("*")
-            fnt = font("serif_italic", 104) if key else font("sans_reg", 72)
+            fnt = font("serif_italic", int(104 * k_fit)) if key else font("sans_reg", int(72 * k_fit))
             txt = word[1:] if key else word
             draw_safe(d, (x, 130), txt, fnt, (WINE if key else INK) + (int(255 * k),))
             x += safe_length(fnt, txt + " ")
