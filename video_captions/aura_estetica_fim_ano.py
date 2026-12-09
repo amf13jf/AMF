@@ -8,7 +8,7 @@ vieram no vídeo.
 """
 
 DYN_ROLE_SIZES = {"n": 62, "s": 52, "b": 116}
-DYN_CENTER_Y = 1130
+DYN_CENTER_Y = 1290  # abaixo do rosto (no 1º plano ela está mais baixa no quadro)
 DYN_MAX_HOLD = 1.2
 
 # Legenda dinâmica (Outfit Bold): cada bloco é uma lista de linhas
