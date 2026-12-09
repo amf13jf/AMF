@@ -2,65 +2,68 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{width:1080px;height:1920px;font-family:Inter,sans-serif;color:#f4efe6;
- background:#120c0b;overflow:hidden;position:relative}
+body{width:1080px;height:1920px;font-family:Inter,sans-serif;color:#ffffff;
+ background:#232a78;overflow:hidden;position:relative}
 .bg{position:absolute;inset:0;
  background:
-  radial-gradient(900px 700px at 85% 8%, rgba(158,22,30,.55), transparent 65%),
-  radial-gradient(800px 800px at 0% 100%, rgba(120,14,20,.45), transparent 60%),
-  linear-gradient(180deg,#1a0f0d 0%,#120c0b 55%,#0c0807 100%)}
-.grain{position:absolute;inset:0;opacity:.08;
+  radial-gradient(900px 700px at 90% 6%, rgba(224,134,57,.28), transparent 62%),
+  radial-gradient(900px 900px at 0% 100%, rgba(18,22,70,.85), transparent 65%),
+  linear-gradient(180deg,#2c338a 0%,#262d7e 55%,#1b2165 100%)}
+.ring{position:absolute;width:1100px;height:1100px;border-radius:50%;border:26px solid rgba(224,134,57,.08);right:-520px;top:-380px}
+.grain{position:absolute;inset:0;opacity:.035;
  background-image:repeating-linear-gradient(45deg,#fff 0 1px,transparent 1px 6px)}
 .wrap{position:relative;height:100%;padding:150px 90px 170px;display:flex;flex-direction:column}
 .brand{display:flex;align-items:center;gap:22px}
-.mark{width:84px;height:84px;border:3px solid #c9a45c;border-radius:50%;display:grid;place-items:center;
- font-family:'Inter Display';font-weight:900;font-size:34px;color:#c9a45c;letter-spacing:-1px}
+.mark{width:84px;height:84px;border:3px solid #e08639;border-radius:50%;display:grid;place-items:center;
+ font-family:'Inter Display';font-weight:900;font-size:34px;color:#e08639;letter-spacing:-1px}
 .bname{font-family:'Inter Display';font-weight:800;font-size:40px;letter-spacing:8px;color:#fff}
-.bname small{display:block;font-weight:500;font-size:20px;letter-spacing:6px;color:#c9a45c;margin-top:4px}
-.convite{margin-top:64px;font-size:30px;letter-spacing:12px;text-transform:uppercase;color:#c9a45c;font-weight:600;
+.bname small{display:block;font-weight:500;font-size:20px;letter-spacing:6px;color:#e08639;margin-top:4px}
+.convite{margin-top:44px;font-size:30px;letter-spacing:12px;text-transform:uppercase;color:#e08639;font-weight:600;
  display:flex;align-items:center;gap:24px}
-.convite:after{content:"";flex:1;height:2px;background:linear-gradient(90deg,#c9a45c,transparent)}
-.lead{margin-top:26px;font-size:32px;line-height:1.35;font-weight:300;color:#e9e1d4}
+.convite:after{content:"";flex:1;height:2px;background:linear-gradient(90deg,#e08639,transparent)}
+.lead{margin-top:26px;font-size:32px;line-height:1.35;font-weight:300;color:#dfe3ff}
 .lead b{font-weight:700;color:#fff}
-h1{margin-top:40px;font-family:'Inter Display';font-weight:900;font-size:128px;line-height:.9;letter-spacing:-4px;text-transform:uppercase}
-h1 .red{color:#d9232e}
-h1 .year{display:block;color:transparent;-webkit-text-stroke:3px #c9a45c;font-size:150px;letter-spacing:-5px;margin-top:8px}
-.sub{margin-top:32px;font-size:40px;line-height:1.25;font-weight:600;color:#fff;max-width:880px}
-.sub em{font-style:normal;color:#c9a45c}
+h1{margin-top:22px;font-family:'Inter Display';font-weight:900;font-size:118px;line-height:.95;letter-spacing:-3px;text-transform:uppercase}
+h1 .red{color:#e08639}
+h1 .year{display:block;color:transparent;-webkit-text-stroke:3px #ffffff;font-size:150px;letter-spacing:-5px;margin-top:8px}
+.sub{margin-top:26px;font-size:40px;line-height:1.25;font-weight:600;color:#fff;max-width:880px}
+.sub em{font-style:normal;color:#e08639}
 .info{margin-top:auto;padding-top:40px;display:grid;grid-template-columns:auto 1fr;gap:28px 40px;align-items:center}
-.date{background:#d9232e;border-radius:20px;padding:20px 28px;text-align:center;min-width:180px;box-shadow:0 20px 50px rgba(217,35,46,.35)}
+.date{background:#e08639;border-radius:20px;padding:20px 28px;text-align:center;min-width:180px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
 .date .d{font-family:'Inter Display';font-weight:900;font-size:84px;line-height:.9}
 .date .m{font-size:26px;font-weight:800;letter-spacing:6px;margin-top:6px}
-.when .k{font-size:26px;letter-spacing:6px;text-transform:uppercase;color:#c9a45c;font-weight:600}
+.when .k{font-size:26px;letter-spacing:6px;text-transform:uppercase;color:#e08639;font-weight:600}
 .when .v{font-size:46px;font-weight:800;margin-top:6px}
-.when .v span{font-weight:300;color:#e9e1d4;font-size:40px;display:block;margin-top:4px}
+.when .v span{font-weight:300;color:#dfe3ff;font-size:40px;display:block;margin-top:4px}
 .local{grid-column:1/-1;display:flex;gap:30px;align-items:flex-start}
-.pin{flex:none;width:64px;height:64px;border-radius:50%;background:rgba(201,164,92,.15);border:2px solid #c9a45c;display:grid;place-items:center}
-.local .k{font-size:26px;letter-spacing:6px;text-transform:uppercase;color:#c9a45c;font-weight:600}
+.pin{flex:none;width:64px;height:64px;border-radius:50%;background:rgba(224,134,57,.15);border:2px solid #e08639;display:grid;place-items:center}
+.local .k{font-size:26px;letter-spacing:6px;text-transform:uppercase;color:#e08639;font-weight:600}
 .local .v{font-size:44px;font-weight:800;margin-top:8px}
-.local .a{font-size:34px;font-weight:400;color:#e9e1d4;margin-top:8px;line-height:1.3}
-.cta{margin-top:44px;text-align:center;font-size:30px;letter-spacing:4px;color:#e9e1d4;font-weight:500}
+.local .a{font-size:34px;font-weight:400;color:#dfe3ff;margin-top:8px;line-height:1.3}
+.cta{margin-top:44px;text-align:center;font-size:30px;letter-spacing:4px;color:#dfe3ff;font-weight:500}
 .cta b{color:#fff;font-weight:800}
-.spks{margin-top:40px}
-.spks .h{font-size:24px;letter-spacing:6px;text-transform:uppercase;color:#c9a45c;font-weight:700;margin-bottom:18px}
+.spks{margin-top:32px}
+.spks .h{font-size:24px;letter-spacing:6px;text-transform:uppercase;color:#e08639;font-weight:700;margin-bottom:18px}
 .spk{display:flex;align-items:center;gap:32px;padding:22px 30px;border-radius:26px;margin-top:16px;
- background:linear-gradient(120deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(201,164,92,.35)}
-.ph{flex:none;width:168px;height:168px;border-radius:50%;padding:5px;background:linear-gradient(140deg,#e6c47a,#8a6a2c)}
-.ph div{width:100%;height:100%;border-radius:50%;overflow:hidden;border:4px solid #160e0c}
+ background:linear-gradient(120deg,rgba(255,255,255,.10),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.18)}
+.ph{flex:none;width:168px;height:168px;border-radius:50%;padding:5px;background:linear-gradient(140deg,#f2a65e,#c96d22)}
+.ph div{width:100%;height:100%;border-radius:50%;overflow:hidden;border:4px solid #2c338a}
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
 .spk .n{font-family:'Inter Display';font-size:46px;font-weight:900;letter-spacing:-1px}
-.spk .r{font-size:24px;line-height:1.3;color:#e9e1d4;margin-top:4px}
+.spk .r{font-size:24px;line-height:1.3;color:#dfe3ff;margin-top:4px}
 .spk .r b{color:#fff;font-weight:700}
-.spk .t{margin-top:12px;font-size:27px;line-height:1.28;font-weight:600;color:#fff;padding-left:16px;border-left:4px solid #d9232e}
+.spk .t{margin-top:12px;font-size:27px;line-height:1.28;font-weight:600;color:#fff;padding-left:16px;border-left:4px solid #e08639}
+.tag{margin-top:34px;display:inline-block;align-self:flex-start;font-family:'Inter Display';font-weight:900;font-size:44px;letter-spacing:4px;padding:6px 22px;border:3px solid #e08639;border-radius:14px;color:#fff}
 </style></head><body>
-<div class="bg"></div><div class="grain"></div>
+<div class="bg"></div><div class="grain"></div><div class="ring"></div>
 <div class="wrap">
- <div class="brand"><div class="mark">TQ</div><div class="bname">TOP QUALITY<small>CONVIDA</small></div></div>
+ <div class="brand"><img src="logo_topquality.png" style="height:128px;margin-left:-12px"></div>
 
- <div class="convite">Você é nosso convidado</div>
+ <div class="convite">Convida você</div>
 
- <h1>Corte <span class="red">Certo</span><span class="year">2027</span></h1>
- <p class="sub">Mudanças tributárias para o segmento de açougue: <em>como se preparar</em></p>
+ <div class="tag">2027</div>
+ <h1>Reforma<br><span class="red">Tributária</span></h1>
+ <p class="sub">O que muda para o segmento de açougue em 2027 e <em>como se preparar</em></p>
 
  <div class="spks"><div class="h">Palestrantes</div>
   <div class="spk">
@@ -80,7 +83,7 @@ h1 .year{display:block;color:transparent;-webkit-text-stroke:3px #c9a45c;font-si
   <div class="date"><div class="d">16</div><div class="m">DEZ</div></div>
   <div class="when"><div class="k">Quarta-feira</div><div class="v">16 de dezembro, às 19h</div></div>
   <div class="local">
-   <div class="pin"><svg width="30" height="30" viewBox="0 0 24 24" fill="#c9a45c"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></div>
+   <div class="pin"><svg width="30" height="30" viewBox="0 0 24 24" fill="#e08639"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></div>
    <div><div class="k">Local</div><div class="v">TRIF Marketing e Negócios</div>
    <div class="a">Av. Presidente Itamar Franco, 2344 — Sobreloja</div></div>
   </div>
