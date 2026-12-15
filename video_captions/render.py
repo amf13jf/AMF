@@ -265,7 +265,7 @@ def chunk_layout(ci):
 
 
 def draw_dynamic(canvas, t):
-    if any(m["start"] <= t < m["end"] for m in motions()):
+    if any(m["start"] <= t < m["end"] for m in motions() if not m.get("keep_captions")):
         return  # nada de legenda por baixo do motion (nem no fade de saída)
     if any(n["start"] <= t < n["end"] for n in getattr(script, "NAMETAGS", [])):
         return  # a plaquinha de nome já diz o que ela está falando
@@ -274,6 +274,8 @@ def draw_dynamic(canvas, t):
         start = chunk[0][2][0][0] - 0.03
         nxt = chunks[ci + 1][0][2][0][0] - 0.03 if ci + 1 < len(chunks) else 1e9
         for m in motions():
+            if m.get("keep_captions"):
+                continue
             if start < m["start"] < nxt:  # some antes do motion entrar
                 nxt = m["start"] + 0.04
         for cut in getattr(script, "CAMERA", {}).get("cuts", []):
@@ -1211,8 +1213,98 @@ def draw_follow_card(canvas, m, t):
     paste(canvas, with_alpha(card, alpha), x, y)
 
 
+def draw_tag(canvas, m, t):
+    """Etiqueta “ANTES” (cinza) / “DEPOIS” (vinho) no alto da tela; não esconde a legenda."""
+    t0, t1 = m["start"], m["end"]
+    k_in = ease_out_back((t - t0) / 0.35, 2.0)
+    k_out = ease_in_out((t - (t1 - 0.15)) / 0.15)
+    alpha = clamp((t - t0) / 0.1) * (1 - k_out)
+    if alpha <= 0:
+        return
+    color = WINE if m.get("style", "wine") == "wine" else (72, 64, 68)
+    fnt = font("cap_sans", 70)
+    tw = fnt.getlength(m["text"]) + 9 * (len(m["text"]) - 1)
+    w, h = int(tw + 130), 130
+    img = Image.new("RGBA", (w * SS, h * SS), (0, 0, 0, 0))
+    ImageDraw.Draw(img).rounded_rectangle([0, 0, w * SS - 1, h * SS - 1], radius=65 * SS,
+                                          fill=color + (240,))
+    img = img.resize((w, h), Image.LANCZOS)
+    d = ImageDraw.Draw(img)
+    x = 65
+    for ch in m["text"]:
+        d.text((x, 92), ch, font=fnt, anchor="ls", fill=WHITE + (255,))
+        x += fnt.getlength(ch) + 9
+    img = scaled(img, max(0.05, min(k_in, 1.1)))
+    sh = Image.new("RGBA", (img.width + 60, img.height + 60), (0, 0, 0, 0))
+    sh.paste(Image.new("RGBA", img.size, (0, 0, 0, 90)), (30, 40), img.getchannel("A"))
+    sh = sh.filter(ImageFilter.GaussianBlur(14))
+    x0, y0 = (W - img.width) / 2, m.get("y", 300) - img.height / 2
+    paste(canvas, with_alpha(sh, alpha), x0 - 30, y0 - 30)
+    paste(canvas, with_alpha(img, alpha), x0, y0)
+
+
+@lru_cache(maxsize=None)
+def photo_card(name, w, h):
+    img = Image.open(os.path.join(HERE, "assets", name)).convert("RGBA")
+    k = max(w / img.width, h / img.height)
+    img = img.resize((int(img.width * k + 1), int(img.height * k + 1)), Image.LANCZOS)
+    x0, y0 = (img.width - w) // 2, (img.height - h) // 2
+    img = img.crop((x0, y0, x0 + w, y0 + h))
+    mask = Image.new("L", (w * SS, h * SS), 0)
+    ImageDraw.Draw(mask).rounded_rectangle([0, 0, w * SS - 1, h * SS - 1], radius=40 * SS,
+                                           fill=255)
+    img.putalpha(mask.resize((w, h), Image.LANCZOS))
+    out = Image.new("RGBA", (w + 80, h + 80), (0, 0, 0, 0))
+    sh = Image.new("L", out.size, 0)
+    sh.paste(img.getchannel("A"), (40, 56))
+    out.paste(Image.new("RGBA", out.size, (60, 15, 28, 255)), (0, 0),
+              sh.filter(ImageFilter.GaussianBlur(22)).point(lambda v: int(v * 0.4)))
+    out.alpha_composite(img, (40, 40))
+    return out
+
+
+def draw_beforeafter(layer, m, t):
+    """Cartão final: fotos de antes e depois lado a lado + frase e @ da Aura."""
+    t0 = m["start"]
+    draw_label(layer, m.get("label", "ANTES E DEPOIS"), t, t0 + 0.2, 1.0)
+    pw, ph = 470, 560
+    for i, (name, tag, color) in enumerate(((m["before"], "ANTES", (72, 64, 68)),
+                                            (m["after"], "DEPOIS", WINE))):
+        ti = t0 + 0.25 + i * 0.45
+        k = ease_out_back((t - ti) / 0.5, 1.4)
+        if k <= 0:
+            continue
+        card = scaled(photo_card(name, pw, ph), 0.85 + 0.15 * min(k, 1.05))
+        cx = W / 2 + (-1 if i == 0 else 1) * (pw / 2 + 18)
+        cy = 790 + (1 - min(k, 1)) * 60
+        paste(layer, with_alpha(card, clamp((t - ti) / 0.2)), cx - card.width / 2,
+              cy - card.height / 2)
+        tag_img = Image.new("RGBA", (220 * SS, 74 * SS), (0, 0, 0, 0))
+        ImageDraw.Draw(tag_img).rounded_rectangle([0, 0, 220 * SS - 1, 74 * SS - 1],
+                                                  radius=37 * SS, fill=color + (255,))
+        tag_img = tag_img.resize((220, 74), Image.LANCZOS)
+        ImageDraw.Draw(tag_img).text((110, 52), tag, font=font("cap_sans", 40), anchor="ms",
+                                     fill=WHITE + (255,))
+        paste(layer, with_alpha(tag_img, clamp((t - ti - 0.15) / 0.2)), cx - 110,
+              cy + ph / 2 - 30)
+    draw_word_line(layer, m["line"], t, 1290, 1.0)
+    if "line2" in m:
+        draw_word_line(layer, m["line2"], t, 1368, 1.0)
+    ws, big = m["big"]
+    draw_glow_word(layer, ws, big, t, 1590, 1.0, size=180)
+    if "handle" in m:
+        ht, handle = m["handle"]
+        k = ease_out_cubic((t - ht) / 0.4)
+        if k > 0:
+            fnt = font("sans_med", 40)
+            row = Image.new("RGBA", (W, 80), (0, 0, 0, 0))
+            ImageDraw.Draw(row).text((W / 2, 55 + (1 - k) * 15), handle, font=fnt, anchor="ms",
+                                     fill=WINE + (int(255 * k),))
+            paste(layer, row, 0, 1780 - 55)
+
+
 OVERLAY_KINDS = {"chat": draw_chat, "question": draw_question, "verdict": draw_verdict,
-                 "follow_card": draw_follow_card}
+                 "follow_card": draw_follow_card, "tag": draw_tag}
 
 
 def draw_motion(canvas, t):
@@ -1224,7 +1316,7 @@ def draw_motion(canvas, t):
             OVERLAY_KINDS[m["kind"]](canvas, m, t)
             return
         layer = motion_background().copy()
-        if m.get("kind", "signals") != "checklist":
+        if m.get("kind", "signals") not in ("checklist", "beforeafter"):
             draw_dashed_circle(layer, t, ease_in_out((t - t0 - 0.15) / 0.7), 1.0)
         if m.get("kind", "signals") == "counter":
             draw_counter(layer, m, t)
@@ -1232,6 +1324,8 @@ def draw_motion(canvas, t):
             draw_checklist(layer, m, t)
         elif m["kind"] == "apple":
             draw_apple(layer, m, t)
+        elif m["kind"] == "beforeafter":
+            draw_beforeafter(layer, m, t)
         else:
             draw_signals(layer, m, t)
 
