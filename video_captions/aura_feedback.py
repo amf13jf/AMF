@@ -81,11 +81,11 @@ CAMERA = {
     "punch_ins": [(11.80, 1.22), (16.70, 1.32), (23.45, 1.15), (27.40, 1.0), (29.75, 1.15)],
     "drift": 0.03,
     "cut_zoom": 0.05,
-    "cut_blur": 4,
+    "cut_blur": 0,  # sem desfoque nas transições (pedido: sem filtro)
     "anchor": [(0.0, (0.45, 0.25)), (3.55, (0.50, 0.30)), (9.05, (0.42, 0.42)),
                (19.00, (0.66, 0.30)), (31.90, (0.60, 0.30))],
 }
 
-MUSIC_STYLE = "calm"
+# sem música nem whoosh (pedido): entregar só o render, sem passar pelo sound.py
 
 OUTPUT_SIZE = (1080, 1920)
