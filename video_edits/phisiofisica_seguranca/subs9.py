@@ -89,10 +89,11 @@ for i, ws in enumerate(events):
     b = max(ws[-1][2] + 0.25, a + 0.5)
     if nxt - b < 0.4: b = nxt
     b = min(b, nxt)
-    SKIP = [(6.55, 9.30), (14.25, 16.95), (23.90, 28.20), (40.65, 43.25), (46.90, 49.90)]   # motions: no captions
+    SKIP = [(6.55, 9.30), (14.25, 16.95), (23.90, 26.70), (29.55, 43.25)]   # motions: no captions
     hit = [y for x, y in SKIP if x - 0.05 <= a < y]
     if hit:
-        if ws[-1][2] < hit[0] + 0.35: continue          # chunk spoken entirely under the motion
+        if ws[-1][2] < hit[0] + 0.35: continue
+        if hit[0] == 26.70 and sum(w[1] < hit[0] for w in ws) * 2 >= len(ws): continue   # "sempre importante" repeats the card          # chunk spoken entirely under the motion
         a = hit[0]                                       # show the whole phrase right after the motion
     for x, y in SKIP:
         if a < x < b: b = x

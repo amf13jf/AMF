@@ -219,13 +219,68 @@ def render(t0, dur, cards, out):
         enc.stdin.write(c.convert("RGB").tobytes())
     enc.stdin.close(); enc.wait(); print("done", out, n)
 
-M = {  # name: (t0, dur, [cards with times relative to t0])
+def one_flag(color):
+    def fn(d, w, h, im):
+        d.line([(w * 0.12, h * 0.02), (w * 0.12, h * 0.98)], fill=(110, 90, 70), width=int(w * 0.07))
+        top = h * 0.04
+        pts = [(w * 0.12, top)]
+        for x in np.linspace(0.12, 0.98, 24):
+            pts.append((w * x, top + h * 0.05 * math.sin((x - 0.12) * 7) + h * 0.03 * (x - 0.12)))
+        bot = [(w * x, top + h * 0.46 + h * 0.05 * math.sin((x - 0.12) * 7) - h * 0.02 * (x - 0.12)) for x in np.linspace(0.98, 0.12, 24)]
+        d.polygon(pts + bot, fill=color)
+    return fn
+
+class Flags:
+    """header + three flags popping in one by one (as she names them), meaning written under each."""
+    def __init__(s, t_out, items):
+        s.t_out = t_out
+        s.kick = text_img("na praia, fique de olho", ImageFont.truetype(SERIF, int(80 * K)), NAVY)
+        s.head = text_img("NAS BANDEIRAS", ImageFont.truetype(ANTON, int(150 * K)), NAVY)
+        s.items = []
+        for color, t_flag, t_lab, lines in items:
+            fl = sticker(one_flag(color), (250, 320))
+            fz = int(74 * K)
+            labs = [text_img(l, ImageFont.truetype(ANTON, fz), NAVY) for l in lines]
+            s.items.append((fl, t_flag, t_lab, labs, rng.uniform(0, 6)))
+    def draw(s, c, t):
+        if t > s.t_out + 0.3: return
+        out = ease((t - s.t_out) / 0.25) if t > s.t_out else 0
+        dx = -out * 300 * K
+        def put(im, x, y, a):
+            if a <= 0: return
+            im2 = im
+            if a < 1: im2 = im.copy(); im2.putalpha(im.split()[3].point(lambda v: int(v * a)))
+            c.alpha_composite(im2, (int(x - im.size[0] / 2 + dx), int(y)))
+        k = ease((t - 0.1) / 0.35); put(s.kick, W / 2, 560 * K + (1 - k) * 50 * K, k * (1 - out))
+        k = ease((t - 0.3) / 0.35); put(s.head, W / 2, 650 * K + (1 - k) * 60 * K, k * (1 - out))
+        cols = [190, 540, 890]
+        for (fl, tf, tl, labs, ph), cx in zip(s.items, cols):
+            kf = back((t - tf) / 0.5, 1.9)
+            if kf > 0:
+                r = 158 * K * (0.2 + 0.8 * back((t - tf) / 0.4)) * (1 - 0.3 * out)
+                circ = Image.new("RGBA", c.size, (0, 0, 0, 0))
+                ImageDraw.Draw(circ).ellipse([cx * K - r + dx, 1050 * K - r, cx * K + r + dx, 1050 * K + r], fill=DEEP + (int(255 * (1 - out)),))
+                c.alpha_composite(circ)
+                ang = (1 - min(kf, 1)) * 25 + 2.5 * math.sin(t * 2.3 + ph)
+                sc = 0.5 + 0.5 * kf
+                im = fl.resize((max(1, int(fl.size[0] * sc)), max(1, int(fl.size[1] * sc))), Image.BICUBIC).rotate(ang, Image.BICUBIC, expand=True)
+                y = 1030 * K - im.size[1] / 2 - (1 - min(kf, 1)) * 150 * K
+                put(im, cx * K + 22 * K, y, min(1, kf * 2) * (1 - out))
+            y = 1250 * K
+            for j, lab in enumerate(labs):
+                kl = ease((t - tl - 0.08 * j) / 0.3)
+                put(lab, cx * K, y + (1 - kl) * 40 * K, kl * (1 - out))
+                y += lab.size[1] - 6 * K
+
+M = {  # name: (t0, dur, [scenes with times relative to t0])
     "m1": (6.55, 2.75, [Card(0.10, 9.9, lifebuoy, (460, 460), "antes da diversão começar", ["3 CUIDADOS"])]),
     "m2": (14.25, 2.70, [Card(0.10, 9.9, ladder, (430, 470), "cuidado nº 1", ["NA PISCINA"], rot=5)]),
-    "m3": (23.90, 4.30, [Card(0.10, 2.55, warning, (440, 400), "todo cuidado é sempre", ["IMPORTANTE"], rot=-4),
-                         Card(2.75, 9.9, flags, (520, 440), "cuidado nº 2", ["NA PRAIA"], rot=4)]),
-    "m4": (40.65, 2.60, [Card(0.10, 9.9, whistle, (480, 360), "cuidado nº 3", ["ESTEJA", "ACOMPANHADO"], rot=-8)]),
-    "m5": (46.90, 3.00, [Card(0.10, 9.9, goggles, (520, 300), "aprenda a nadar", ["AQUI COM", "A GENTE"], rot=-5)]),
+    "m3": (23.90, 2.80, [Card(0.10, 9.9, warning, (440, 400), "todo cuidado é sempre", ["IMPORTANTE"], rot=-4)]),
+    # flags narrated one by one (29.55 ->) and straight into "cuidado nº 3" (-> 43.25)
+    "m4": (29.55, 13.70, [Flags(40.55 - 29.55, [(GRN, 31.20 - 29.55, 31.80 - 29.55, ["LIBERADO", "PRA NADAR"]),
+                                                (YEL, 35.05 - 29.55, 35.95 - 29.55, ["ATENÇÃO"]),
+                                                (RED, 37.45 - 29.55, 38.15 - 29.55, ["NÃO PODE", "NADAR"])]),
+                          Card(40.80 - 29.55, 99, whistle, (480, 360), "cuidado nº 3", ["ESTEJA", "ACOMPANHADO"], rot=-8)]),
 }
 if __name__ == "__main__":
     name, out = sys.argv[1], sys.argv[2]
