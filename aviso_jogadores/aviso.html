@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter Display','Inter',sans-serif;background:#222}
+.a{position:relative;width:1080px;height:1350px;overflow:hidden;color:#fff;background:#0a0a0e}
+.photo{position:absolute;left:0;right:0;top:0;height:760px;background:url(foto_cestas.jpg) center 30%/cover}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,8,14,.85) 0%,rgba(8,8,14,.45) 24%,rgba(8,8,14,.35) 36%,rgba(8,8,14,.95) 56%,#08080e 62%)}
+.glow{position:absolute;inset:0;background:radial-gradient(ellipse 700px 500px at 50% 78%,rgba(64,64,150,.35),rgba(64,64,150,0) 70%)}
+.band{position:absolute;left:0;right:0;height:10px;background:repeating-linear-gradient(90deg,#3f3f96 0 46px,#fff 46px 92px)}
+.band.t{top:0}.band.b{bottom:0}
+.gold{color:#f2c230}
+.wrap{position:absolute;inset:0;padding:80px 76px 0}
+.kicker{font-weight:800;font-size:26px;letter-spacing:.38em;text-transform:uppercase;color:#f2c230}
+.crest{position:absolute;top:64px;right:70px;height:180px}
+.h1{margin-top:22px;font-weight:900;font-size:112px;line-height:.92;text-transform:uppercase}
+.lead{margin-top:30px;font-size:38px;line-height:1.28;font-weight:500;max-width:860px}
+.lead b{font-weight:800}
+.cards{position:absolute;left:76px;right:76px;top:650px;display:flex;flex-direction:column;gap:26px}
+.card{border-radius:18px;padding:38px 40px;display:flex;align-items:center;gap:30px}
+.card .num{flex:none;width:96px;height:96px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:58px}
+.card .k{font-weight:800;font-size:22px;letter-spacing:.28em;text-transform:uppercase;opacity:.8}
+.card .t{font-weight:900;font-size:56px;line-height:1;text-transform:uppercase;margin-top:6px}
+.card .s{font-size:30px;font-weight:600;margin-top:8px}
+.c1{background:#f2c230;color:#0a0a0e}
+.c1 .num{background:#0a0a0e;color:#f2c230}
+.c2{background:#3f3f96;color:#fff}
+.c2 .num{background:#fff;color:#3f3f96}
+.foot{position:absolute;left:76px;right:76px;bottom:62px;display:flex;justify-content:space-between;align-items:center;border-top:2px solid rgba(255,255,255,.18);padding-top:28px}
+.foot .w{font-weight:900;font-size:36px;letter-spacing:.04em;text-transform:uppercase}
+.foot .l{font-weight:600;font-size:28px;color:rgba(255,255,255,.85);text-align:right}
+.foot .l b{display:block;color:#fff;font-weight:800;font-size:30px}
+</style></head><body>
+<section class="a" id="a">
+ <div class="photo"></div><div class="shade"></div><div class="glow"></div>
+ <div class="band t"></div><div class="band b"></div>
+ <img class="crest" src="assets/trif_fc_glow.png">
+ <div class="wrap">
+  <div class="kicker">Recado pro time</div>
+  <div class="h1">O jogo é<br><span class="gold">solidário!</span></div>
+  <div class="lead">O foco é a <b>arrecadação de alimentos</b> para o <b>Instituto Semeando Amor</b>.</div>
+ </div>
+ <div class="cards">
+  <div class="card c1"><div class="num">01</div><div><div class="k">Cada jogador doa</div><div class="t">1 cesta básica</div><div class="s">Traga a sua no dia do jogo.</div></div></div>
+  <div class="card c2"><div class="num">02</div><div><div class="k">Logo após o jogo</div><div class="t">Churrasco + confraternização</div><div class="s">Com DJ e tudo mais!</div></div></div>
+ </div>
+ <div class="foot"><div class="w">Sábado · 19/12 · <span class="gold">19h</span></div><div class="l">Local<b>Centro de Futebol Zico</b></div></div>
+</section></body></html>
