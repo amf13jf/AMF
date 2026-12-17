@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Carrossel – Jogo Solidário TRIF 2026</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#222;font-family:'Inter Display','Inter',sans-serif;display:flex;flex-direction:column;gap:40px;padding:40px;align-items:center}
+.slide{position:relative;width:1080px;height:1350px;overflow:hidden;color:#fff;
+  background:#0a0a0e url(fundo_4x5.png) center/100% 100% no-repeat}
+.band{position:absolute;left:0;right:0;height:10px;background:repeating-linear-gradient(90deg,#3f3f96 0 46px,#fff 46px 92px)}
+.band.t{top:0}.band.b{bottom:0}
+.gold{color:#f2c230}
+.kicker{font-weight:700;font-size:26px;letter-spacing:.42em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.h1{font-weight:900;text-transform:uppercase;line-height:.92;letter-spacing:-.005em}
+.year{display:inline-flex;align-items:center;gap:22px;font-weight:800;letter-spacing:.32em;color:#f2c230;padding-left:.32em}
+.year::before,.year::after{content:"";width:90px;height:4px;background:#3f3f96;display:block}
+.pager{position:absolute;bottom:44px;left:0;right:0;display:flex;justify-content:center;gap:12px}
+.pager i{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.3)}
+.pager i.on{background:#f2c230;width:36px;border-radius:6px}
+.swipe{position:absolute;bottom:36px;right:56px;font-weight:700;font-size:22px;letter-spacing:.2em;color:rgba(255,255,255,.75);text-transform:uppercase}
+/* slide 1 */
+.s1 .wrap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding-top:84px}
+.s1 .crest{height:620px;margin:10px 0 -10px}
+.s1 .h1{font-size:118px;text-align:center;margin-top:26px}
+.s1 .year{font-size:56px;margin-top:18px}
+.s1 .sub{margin-top:34px;font-size:34px;font-weight:500;color:rgba(255,255,255,.85);text-align:center}
+.s1 .sub b{font-weight:800;color:#fff}
+/* slide 2 */
+.s2 .wrap{position:absolute;inset:0;padding:120px 90px 0;display:flex;flex-direction:column}
+.s2 .crest-sm{position:absolute;top:84px;right:84px;height:190px}
+.s2 .h1{font-size:112px;margin-top:40px}
+.s2 .lead{margin-top:50px;font-size:44px;line-height:1.32;font-weight:500;color:rgba(255,255,255,.9);max-width:860px}
+.s2 .lead b{color:#fff;font-weight:800}
+.s2 .pills{margin-top:70px;display:flex;flex-direction:column;gap:28px}
+.s2 .pill{display:flex;align-items:center;gap:28px;font-size:40px;font-weight:700}
+.s2 .pill span{flex:none;width:64px;height:64px;border-radius:14px;background:#3f3f96;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:30px;color:#f2c230}
+.s2 .cta{margin-top:80px;align-self:flex-start;background:#f2c230;color:#0a0a0e;font-weight:900;font-size:34px;letter-spacing:.06em;text-transform:uppercase;padding:24px 40px;border-radius:14px}
+/* slide 3 */
+.s3 .wrap{position:absolute;inset:0;padding:74px 60px 0;display:flex;flex-direction:column;align-items:center}
+.s3 .h1{font-size:76px;text-align:center}
+.s3 .main{margin-top:30px;width:100%;display:grid;grid-template-columns:1fr 2px 1fr;align-items:center;height:150px}
+.s3 .main .sep{height:120px;background:#3f3f96}
+.s3 .main div.l{display:flex;justify-content:center}
+.s3 .mkt{width:340px}
+.s3 .jp{height:136px}
+.s3 .grid{margin-top:30px;width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{height:124px;background:#fff;border-radius:14px;border-bottom:6px solid #3f3f96;display:flex;align-items:center;justify-content:center;padding:10px 18px}
+.card img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+</style></head><body>
+
+<!-- SLIDE 1 -->
+<section class="slide s1" id="s1">
+ <div class="band t"></div><div class="band b"></div>
+ <div class="wrap">
+  <div class="kicker">TRIF F.C. apresenta</div>
+  <img class="crest" src="assets/trif_fc_glow.png">
+  <div class="h1">Jogo<br>Solidário</div>
+  <div class="year">2026</div>
+  <div class="sub">Vem aí o <b>Jogo Solidário da TRIF</b>.</div>
+ </div>
+ <div class="pager"><i class="on"></i><i></i><i></i></div>
+ <div class="swipe">Arraste →</div>
+</section>
+
+<!-- SLIDE 2 -->
+<section class="slide s2" id="s2">
+ <div class="band t"></div><div class="band b"></div>
+ <img class="crest-sm" src="assets/trif_fc_glow.png">
+ <div class="wrap">
+  <div class="kicker">Jogo Solidário 2026</div>
+  <div class="h1">Mais que<br>um jogo.<br><span class="gold">Um gesto.</span></div>
+  <div class="lead">O <b>TRIF F.C.</b> entra em campo de novo para unir o time, os parceiros e a comunidade em nome da <b>solidariedade</b>.</div>
+  <div class="pills">
+   <div class="pill"><span>01</span>Futebol com propósito</div>
+   <div class="pill"><span>02</span>Comunidade reunida</div>
+   <div class="pill"><span>03</span>Parceiros que fazem acontecer</div>
+  </div>
+  <div class="cta">Data e local em breve</div>
+ </div>
+ <div class="pager"><i></i><i class="on"></i><i></i></div>
+ <div class="swipe">Arraste →</div>
+</section>
+
+<!-- SLIDE 3 -->
+<section class="slide s3" id="s3">
+ <div class="band t"></div><div class="band b"></div>
+ <div class="wrap">
+  <div class="kicker">Jogo Solidário 2026</div>
+  <div class="h1" style="margin-top:18px">Quem faz<br><span class="gold">acontecer</span></div>
+  <div class="main">
+   <div class="l"><img class="mkt" src="assets/trif_mkt_b.png"></div>
+   <div class="sep"></div>
+   <div class="l"><img class="jp" src="assets/jphub.png"></div>
+  </div>
+  <div class="grid">
+   <div class="card"><img src="assets/topquality.png"></div>
+   <div class="card"><img src="assets/fripai.png"></div>
+   <div class="card"><img src="assets/ibor.png"></div>
+   <div class="card"><img src="assets/ecoprint.png"></div>
+   <div class="card"><img src="assets/brasil.png"></div>
+   <div class="card"><img src="assets/cabette.png"></div>
+   <div class="card"><img src="assets/domsports_preto.png"></div>
+   <div class="card"><img src="assets/fruitz.png"></div>
+   <div class="card"><img src="assets/prats.png"></div>
+   <div class="card"><img src="assets/igs_c.png"></div>
+   <div class="card"><img src="assets/gogrow.png"></div>
+   <div class="card"><img src="assets/mix.png"></div>
+   <div class="card"><img src="assets/aaijfr.png"></div>
+   <div class="card"><img src="assets/caricatura.png"></div>
+   <div class="card"><img src="assets/rebeca.png"></div>
+   <div class="card"><img src="assets/fricaire_branco.png"></div>
+   <div class="card"><img src="assets/letrolux.png"></div>
+   <div class="card"><img src="assets/danieldias.png"></div>
+  </div>
+ </div>
+ </section>
+</body></html>
