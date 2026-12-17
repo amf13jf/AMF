@@ -1,0 +1,56 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Main,Montserrat ExtraBold,91,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,5,40,40,0,1
+Style: Shadow,Montserrat ExtraBold,91,&H59000000,&H59000000,&H59000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,5,40,40,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.63,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H59&)}Todo {\1a&HFF&\t(427,537,\1a&H59&)}mundo {\1a&HFF&\t(941,1051,\1a&H59&)}com {\1a&HFF&\t(1283,1393,\1a&H59&)}60+
+Dialogue: 1,0:00:00.00,0:00:01.63,Main,,0,0,0,,{\pos(540,1160)\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H00&)}Todo {\1a&HFF&\t(427,537,\1a&H00&)}mundo {\1a&HFF&\t(941,1051,\1a&H00&)}com {\1a&HFF&\t(1283,1393,\1a&H00&)}60+
+Dialogue: 0,0:00:01.63,0:00:03.08,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H59&)}deveria {\1a&HFF&\t(684,794,\1a&H59&)}conhecer
+Dialogue: 1,0:00:01.63,0:00:03.08,Main,,0,0,0,,{\pos(540,1160)\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H00&)}deveria {\1a&HFF&\t(684,794,\1a&H00&)}conhecer
+Dialogue: 0,0:00:03.08,0:00:04.20,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H59&)}o {\1a&HFF&\t(171,281,\1a&H59&)}Pilates
+Dialogue: 1,0:00:03.08,0:00:04.20,Main,,0,0,0,,{\pos(540,1160)\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H00&)}o {\1a&HFF&\t(171,281,\1a&H00&)}Pilates
+Dialogue: 0,0:00:04.20,0:00:06.14,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H59&)}Ele {\1a&HFF&\t(338,448,\1a&H59&)}ajuda {\1a&HFF&\t(845,955,\1a&H59&)}a {\1a&HFF&\t(1014,1124,\1a&H59&)}ficar {\1a&HFF&\t(1521,1631,\1a&H59&)}mais
+Dialogue: 1,0:00:04.20,0:00:06.14,Main,,0,0,0,,{\pos(540,1160)\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H00&)}Ele {\1a&HFF&\t(338,448,\1a&H00&)}ajuda {\1a&HFF&\t(845,955,\1a&H00&)}a {\1a&HFF&\t(1014,1124,\1a&H00&)}ficar {\1a&HFF&\t(1521,1631,\1a&H00&)}mais
+Dialogue: 0,0:00:06.14,0:00:08.09,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H59&)}firme {\1a&HFF&\t(507,617,\1a&H59&)}ao {\1a&HFF&\t(760,870,\1a&H59&)}andar {\1a&HFF&\t(1268,1378,\1a&H59&)}e {\1a&HFF&\t(1437,1547,\1a&H59&)}subir
+Dialogue: 1,0:00:06.14,0:00:08.09,Main,,0,0,0,,{\pos(540,1160)\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H00&)}firme {\1a&HFF&\t(507,617,\1a&H00&)}ao {\1a&HFF&\t(760,870,\1a&H00&)}andar {\1a&HFF&\t(1268,1378,\1a&H00&)}e {\1a&HFF&\t(1437,1547,\1a&H00&)}subir
+Dialogue: 0,0:00:08.09,0:00:09.20,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H59&)}um {\1a&HFF&\t(253,363,\1a&H59&)}degrau
+Dialogue: 1,0:00:08.09,0:00:09.20,Main,,0,0,0,,{\pos(540,1160)\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H00&)}um {\1a&HFF&\t(253,363,\1a&H00&)}degrau
+Dialogue: 0,0:00:09.20,0:00:10.51,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H59&)}Fortalece {\1a&HFF&\t(768,878,\1a&H59&)}pernas
+Dialogue: 1,0:00:09.20,0:00:10.51,Main,,0,0,0,,{\pos(540,1160)\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H00&)}Fortalece {\1a&HFF&\t(768,878,\1a&H00&)}pernas
+Dialogue: 0,0:00:10.51,0:00:11.35,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H59&)}e {\1a&HFF&\t(153,263,\1a&H59&)}abdômen.
+Dialogue: 1,0:00:10.51,0:00:11.35,Main,,0,0,0,,{\pos(540,1160)\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H00&)}e {\1a&HFF&\t(153,263,\1a&H00&)}abdômen.
+Dialogue: 0,0:00:11.35,0:00:13.04,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H59&)}Isso {\1a&HFF&\t(384,494,\1a&H59&)}ajuda {\1a&HFF&\t(845,955,\1a&H59&)}a {\1a&HFF&\t(999,1109,\1a&H59&)}levantar
+Dialogue: 1,0:00:11.35,0:00:13.04,Main,,0,0,0,,{\pos(540,1160)\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H00&)}Isso {\1a&HFF&\t(384,494,\1a&H00&)}ajuda {\1a&HFF&\t(845,955,\1a&H00&)}a {\1a&HFF&\t(999,1109,\1a&H00&)}levantar
+Dialogue: 0,0:00:13.04,0:00:14.74,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H59&)}da {\1a&HFF&\t(230,340,\1a&H59&)}cadeira {\1a&HFF&\t(845,955,\1a&H59&)}e {\1a&HFF&\t(999,1109,\1a&H59&)}carregar
+Dialogue: 1,0:00:13.04,0:00:14.74,Main,,0,0,0,,{\pos(540,1160)\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H00&)}da {\1a&HFF&\t(230,340,\1a&H00&)}cadeira {\1a&HFF&\t(845,955,\1a&H00&)}e {\1a&HFF&\t(999,1109,\1a&H00&)}carregar
+Dialogue: 0,0:00:14.74,0:00:15.70,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H59&)}a {\1a&HFF&\t(153,263,\1a&H59&)}sacola
+Dialogue: 1,0:00:14.74,0:00:15.70,Main,,0,0,0,,{\pos(540,1160)\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H00&)}a {\1a&HFF&\t(153,263,\1a&H00&)}sacola
+Dialogue: 0,0:00:15.70,0:00:17.16,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H59&)}Cada {\1a&HFF&\t(365,475,\1a&H59&)}movimento {\1a&HFF&\t(1096,1206,\1a&H59&)}pede
+Dialogue: 1,0:00:15.70,0:00:17.16,Main,,0,0,0,,{\pos(540,1160)\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H00&)}Cada {\1a&HFF&\t(365,475,\1a&H00&)}movimento {\1a&HFF&\t(1096,1206,\1a&H00&)}pede
+Dialogue: 0,0:00:17.16,0:00:18.62,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H59&)}controle {\1a&HFF&\t(658,768,\1a&H59&)}e {\1a&HFF&\t(804,914,\1a&H59&)}atenção.
+Dialogue: 1,0:00:17.16,0:00:18.62,Main,,0,0,0,,{\pos(540,1160)\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H00&)}controle {\1a&HFF&\t(658,768,\1a&H00&)}e {\1a&HFF&\t(804,914,\1a&H00&)}atenção.
+Dialogue: 0,0:00:18.62,0:00:20.23,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H59&)}Isso {\1a&HFF&\t(365,475,\1a&H59&)}ajuda {\1a&HFF&\t(804,914,\1a&H59&)}a {\1a&HFF&\t(950,1060,\1a&H59&)}caminhar
+Dialogue: 1,0:00:18.62,0:00:20.23,Main,,0,0,0,,{\pos(540,1160)\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H00&)}Isso {\1a&HFF&\t(365,475,\1a&H00&)}ajuda {\1a&HFF&\t(804,914,\1a&H00&)}a {\1a&HFF&\t(950,1060,\1a&H00&)}caminhar
+Dialogue: 0,0:00:20.23,0:00:21.90,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H59&)}com {\1a&HFF&\t(292,402,\1a&H59&)}mais {\1a&HFF&\t(658,768,\1a&H59&)}segurança
+Dialogue: 1,0:00:20.23,0:00:21.90,Main,,0,0,0,,{\pos(540,1160)\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H00&)}com {\1a&HFF&\t(292,402,\1a&H00&)}mais {\1a&HFF&\t(658,768,\1a&H00&)}segurança
+Dialogue: 0,0:00:21.90,0:00:23.16,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H59&)}Movimentar {\1a&HFF&\t(730,840,\1a&H59&)}o {\1a&HFF&\t(863,973,\1a&H59&)}corpo
+Dialogue: 1,0:00:21.90,0:00:23.16,Main,,0,0,0,,{\pos(540,1160)\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H00&)}Movimentar {\1a&HFF&\t(730,840,\1a&H00&)}o {\1a&HFF&\t(863,973,\1a&H00&)}corpo
+Dialogue: 0,0:00:23.16,0:00:24.69,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H59&)}com {\1a&HFF&\t(265,375,\1a&H59&)}regularidade {\1a&HFF&\t(1129,1239,\1a&H59&)}ajuda
+Dialogue: 1,0:00:23.16,0:00:24.69,Main,,0,0,0,,{\pos(540,1160)\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H00&)}com {\1a&HFF&\t(265,375,\1a&H00&)}regularidade {\1a&HFF&\t(1129,1239,\1a&H00&)}ajuda
+Dialogue: 0,0:00:24.69,0:00:25.55,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H59&)}no {\1a&HFF&\t(199,309,\1a&H59&)}bem-estar
+Dialogue: 1,0:00:24.69,0:00:25.55,Main,,0,0,0,,{\pos(540,1160)\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H00&)}no {\1a&HFF&\t(199,309,\1a&H00&)}bem-estar
+Dialogue: 0,0:00:25.55,0:00:26.90,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H59&)}e {\1a&HFF&\t(132,242,\1a&H59&)}na {\1a&HFF&\t(332,442,\1a&H59&)}disposição
+Dialogue: 1,0:00:25.55,0:00:26.90,Main,,0,0,0,,{\pos(540,1160)\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H00&)}e {\1a&HFF&\t(132,242,\1a&H00&)}na {\1a&HFF&\t(332,442,\1a&H00&)}disposição
+Dialogue: 0,0:00:26.90,0:00:30.50,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H59&)}Cada {\1a&HFF&\t(818,928,\1a&H59&)}um {\1a&HFF&\t(1309,1419,\1a&H59&)}no {\1a&HFF&\t(1801,1911,\1a&H59&)}seu {\1a&HFF&\t(2456,2566,\1a&H59&)}ritmo,
+Dialogue: 1,0:00:26.90,0:00:30.50,Main,,0,0,0,,{\pos(540,1160)\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H00&)}Cada {\1a&HFF&\t(818,928,\1a&H00&)}um {\1a&HFF&\t(1309,1419,\1a&H00&)}no {\1a&HFF&\t(1801,1911,\1a&H00&)}seu {\1a&HFF&\t(2456,2566,\1a&H00&)}ritmo,
+Dialogue: 0,0:00:30.50,0:00:33.70,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H59&)}com {\1a&HFF&\t(655,765,\1a&H59&)}acompanhamento
+Dialogue: 1,0:00:30.50,0:00:33.70,Main,,0,0,0,,{\pos(540,1160)\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H00&)}com {\1a&HFF&\t(655,765,\1a&H00&)}acompanhamento
