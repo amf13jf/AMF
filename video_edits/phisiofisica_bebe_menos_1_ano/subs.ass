@@ -1,0 +1,30 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Main,Montserrat ExtraBold,91,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,5,40,40,0,1
+Style: Shadow,Montserrat ExtraBold,91,&H59000000,&H59000000,&H59000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,5,40,40,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.33,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H59&)}“Colocar {\1a&HFF&\t(747,857,\1a&H59&)}o {\1a&HFF&\t(913,1023,\1a&H59&)}bebê
+Dialogue: 1,0:00:00.00,0:00:01.33,Main,,0,0,0,,{\pos(540,1160)\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H00&)}“Colocar {\1a&HFF&\t(747,857,\1a&H00&)}o {\1a&HFF&\t(913,1023,\1a&H00&)}bebê
+Dialogue: 0,0:00:01.33,0:00:02.91,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H59&)}com {\1a&HFF&\t(332,442,\1a&H59&)}menos {\1a&HFF&\t(830,940,\1a&H59&)}de {\1a&HFF&\t(1079,1189,\1a&H59&)}1 {\1a&HFF&\t(1245,1355,\1a&H59&)}ano
+Dialogue: 1,0:00:01.33,0:00:02.91,Main,,0,0,0,,{\pos(540,1160)\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H00&)}com {\1a&HFF&\t(332,442,\1a&H00&)}menos {\1a&HFF&\t(830,940,\1a&H00&)}de {\1a&HFF&\t(1079,1189,\1a&H00&)}1 {\1a&HFF&\t(1245,1355,\1a&H00&)}ano
+Dialogue: 0,0:00:02.91,0:00:05.00,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H59&)}na {\1a&HFF&\t(249,359,\1a&H59&)}natação {\1a&HFF&\t(913,1023,\1a&H59&)}é {\1a&HFF&\t(1079,1189,\1a&H59&)}bobagem”
+Dialogue: 1,0:00:02.91,0:00:05.00,Main,,0,0,0,,{\pos(540,1160)\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H00&)}na {\1a&HFF&\t(249,359,\1a&H00&)}natação {\1a&HFF&\t(913,1023,\1a&H00&)}é {\1a&HFF&\t(1079,1189,\1a&H00&)}bobagem”
+Dialogue: 0,0:00:05.00,0:00:07.02,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H59&)}A {\1a&HFF&\t(183,293,\1a&H59&)}partir {\1a&HFF&\t(826,936,\1a&H59&)}dos {\1a&HFF&\t(1193,1303,\1a&H59&)}6 {\1a&HFF&\t(1376,1486,\1a&H59&)}meses,
+Dialogue: 1,0:00:05.00,0:00:07.02,Main,,0,0,0,,{\pos(540,1160)\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H00&)}A {\1a&HFF&\t(183,293,\1a&H00&)}partir {\1a&HFF&\t(826,936,\1a&H00&)}dos {\1a&HFF&\t(1193,1303,\1a&H00&)}6 {\1a&HFF&\t(1376,1486,\1a&H00&)}meses,
+Dialogue: 0,0:00:07.02,0:00:09.41,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H59&)}pode {\1a&HFF&\t(458,568,\1a&H59&)}ajudar {\1a&HFF&\t(1101,1211,\1a&H59&)}nos {\1a&HFF&\t(1468,1578,\1a&H59&)}reflexos,
+Dialogue: 1,0:00:07.02,0:00:09.41,Main,,0,0,0,,{\pos(540,1160)\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H00&)}pode {\1a&HFF&\t(458,568,\1a&H00&)}ajudar {\1a&HFF&\t(1101,1211,\1a&H00&)}nos {\1a&HFF&\t(1468,1578,\1a&H00&)}reflexos,
+Dialogue: 0,0:00:09.41,0:00:11.50,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H59&)}no {\1a&HFF&\t(275,385,\1a&H59&)}fôlego {\1a&HFF&\t(917,1027,\1a&H59&)}e {\1a&HFF&\t(1101,1211,\1a&H59&)}no {\1a&HFF&\t(1376,1486,\1a&H59&)}sono
+Dialogue: 1,0:00:09.41,0:00:11.50,Main,,0,0,0,,{\pos(540,1160)\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H00&)}no {\1a&HFF&\t(275,385,\1a&H00&)}fôlego {\1a&HFF&\t(917,1027,\1a&H00&)}e {\1a&HFF&\t(1101,1211,\1a&H00&)}no {\1a&HFF&\t(1376,1486,\1a&H00&)}sono
+Dialogue: 0,0:00:11.50,0:00:14.24,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H59&)}Bobagem {\1a&HFF&\t(953,1063,\1a&H59&)}é {\1a&HFF&\t(1192,1302,\1a&H59&)}não {\1a&HFF&\t(1669,1779,\1a&H59&)}conhecer
+Dialogue: 1,0:00:11.50,0:00:14.24,Main,,0,0,0,,{\pos(540,1160)\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H00&)}Bobagem {\1a&HFF&\t(953,1063,\1a&H00&)}é {\1a&HFF&\t(1192,1302,\1a&H00&)}não {\1a&HFF&\t(1669,1779,\1a&H00&)}conhecer
+Dialogue: 0,0:00:14.24,0:00:16.40,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H59&)}esses {\1a&HFF&\t(715,825,\1a&H59&)}benefícios
+Dialogue: 1,0:00:14.24,0:00:16.40,Main,,0,0,0,,{\pos(540,1160)\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H00&)}esses {\1a&HFF&\t(715,825,\1a&H00&)}benefícios
