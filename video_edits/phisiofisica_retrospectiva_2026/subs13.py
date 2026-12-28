@@ -30,7 +30,7 @@ def seg_words(s, fixes, offset, lo, hi):
 
 # --- adulto iniciante (edição do usuário, arquivo único): legenda em cima do vídeo inteiro
 fixes = [
-    ("está acabando", "2026 está acabando e a gente quer olhar para trás e comemorar."),
+    ("está acabando", "2026 está acabando, e a gente quer olhar pra trás com carinho."),
     ("Venha fazer", "Venha fazer um 2027 com a gente, vem!"),
 ]
 groups = [seg_words(s, fixes, 0.0, 0.0, 28.4) for s in json.load(open("t.json"))]
