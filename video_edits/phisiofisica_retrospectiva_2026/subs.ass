@@ -1,0 +1,54 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Main,Montserrat ExtraBold,91,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,5,40,40,0,1
+Style: Shadow,Montserrat ExtraBold,91,&H59000000,&H59000000,&H59000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,5,40,40,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.84,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H59&)}2026 {\1a&HFF&\t(1084,1194,\1a&H59&)}está {\1a&HFF&\t(1322,1432,\1a&H59&)}acabando
+Dialogue: 1,0:00:00.00,0:00:01.84,Main,,0,0,0,,{\pos(540,1160)\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H00&)}2026 {\1a&HFF&\t(1084,1194,\1a&H00&)}está {\1a&HFF&\t(1322,1432,\1a&H00&)}acabando
+Dialogue: 0,0:00:01.84,0:00:02.56,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H59&)}e {\1a&HFF&\t(195,305,\1a&H59&)}a {\1a&HFF&\t(204,314,\1a&H59&)}gente {\1a&HFF&\t(301,411,\1a&H59&)}quer {\1a&HFF&\t(529,639,\1a&H59&)}olhar
+Dialogue: 1,0:00:01.84,0:00:02.56,Main,,0,0,0,,{\pos(540,1160)\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H00&)}e {\1a&HFF&\t(195,305,\1a&H00&)}a {\1a&HFF&\t(204,314,\1a&H00&)}gente {\1a&HFF&\t(301,411,\1a&H00&)}quer {\1a&HFF&\t(529,639,\1a&H00&)}olhar
+Dialogue: 0,0:00:02.56,0:00:04.10,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H59&)}para {\1a&HFF&\t(263,373,\1a&H59&)}trás {\1a&HFF&\t(653,763,\1a&H59&)}e {\1a&HFF&\t(770,880,\1a&H59&)}comemorar.
+Dialogue: 1,0:00:02.56,0:00:04.10,Main,,0,0,0,,{\pos(540,1160)\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H00&)}para {\1a&HFF&\t(263,373,\1a&H00&)}trás {\1a&HFF&\t(653,763,\1a&H00&)}e {\1a&HFF&\t(770,880,\1a&H00&)}comemorar.
+Dialogue: 0,0:00:04.10,0:00:05.46,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H59&)}Foi {\1a&HFF&\t(323,433,\1a&H59&)}um {\1a&HFF&\t(443,553,\1a&H59&)}ano {\1a&HFF&\t(549,659,\1a&H59&)}de {\1a&HFF&\t(676,786,\1a&H59&)}conquistas
+Dialogue: 1,0:00:04.10,0:00:05.46,Main,,0,0,0,,{\pos(540,1160)\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H00&)}Foi {\1a&HFF&\t(323,433,\1a&H00&)}um {\1a&HFF&\t(443,553,\1a&H00&)}ano {\1a&HFF&\t(549,659,\1a&H00&)}de {\1a&HFF&\t(676,786,\1a&H00&)}conquistas
+Dialogue: 0,0:00:05.46,0:00:07.22,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H59&)}e {\1a&HFF&\t(351,461,\1a&H59&)}muitas {\1a&HFF&\t(568,678,\1a&H59&)}coisas {\1a&HFF&\t(938,1048,\1a&H59&)}boas.
+Dialogue: 1,0:00:05.46,0:00:07.22,Main,,0,0,0,,{\pos(540,1160)\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H00&)}e {\1a&HFF&\t(351,461,\1a&H00&)}muitas {\1a&HFF&\t(568,678,\1a&H00&)}coisas {\1a&HFF&\t(938,1048,\1a&H00&)}boas.
+Dialogue: 0,0:00:07.22,0:00:08.95,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H59&)}Houve {\1a&HFF&\t(223,333,\1a&H59&)}gente {\1a&HFF&\t(492,602,\1a&H59&)}começando,
+Dialogue: 1,0:00:07.22,0:00:08.95,Main,,0,0,0,,{\pos(540,1160)\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H00&)}Houve {\1a&HFF&\t(223,333,\1a&H00&)}gente {\1a&HFF&\t(492,602,\1a&H00&)}começando,
+Dialogue: 0,0:00:08.95,0:00:10.47,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H59&)}gente {\1a&HFF&\t(218,328,\1a&H59&)}voltando {\1a&HFF&\t(974,1084,\1a&H59&)}e {\1a&HFF&\t(1270,1380,\1a&H59&)}gente
+Dialogue: 1,0:00:08.95,0:00:10.47,Main,,0,0,0,,{\pos(540,1160)\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H00&)}gente {\1a&HFF&\t(218,328,\1a&H00&)}voltando {\1a&HFF&\t(974,1084,\1a&H00&)}e {\1a&HFF&\t(1270,1380,\1a&H00&)}gente
+Dialogue: 0,0:00:10.47,0:00:11.28,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H59&)}que {\1a&HFF&\t(171,281,\1a&H59&)}está {\1a&HFF&\t(324,434,\1a&H59&)}com {\1a&HFF&\t(489,599,\1a&H59&)}a {\1a&HFF&\t(546,656,\1a&H59&)}gente
+Dialogue: 1,0:00:10.47,0:00:11.28,Main,,0,0,0,,{\pos(540,1160)\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H00&)}que {\1a&HFF&\t(171,281,\1a&H00&)}está {\1a&HFF&\t(324,434,\1a&H00&)}com {\1a&HFF&\t(489,599,\1a&H00&)}a {\1a&HFF&\t(546,656,\1a&H00&)}gente
+Dialogue: 0,0:00:11.28,0:00:12.48,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H59&)}há {\1a&HFF&\t(142,252,\1a&H59&)}muito {\1a&HFF&\t(338,448,\1a&H59&)}tempo.
+Dialogue: 1,0:00:11.28,0:00:12.48,Main,,0,0,0,,{\pos(540,1160)\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H00&)}há {\1a&HFF&\t(142,252,\1a&H00&)}muito {\1a&HFF&\t(338,448,\1a&H00&)}tempo.
+Dialogue: 0,0:00:12.48,0:00:13.81,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H59&)}Cada {\1a&HFF&\t(243,353,\1a&H59&)}conquista {\1a&HFF&\t(756,866,\1a&H59&)}grande
+Dialogue: 1,0:00:12.48,0:00:13.81,Main,,0,0,0,,{\pos(540,1160)\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H00&)}Cada {\1a&HFF&\t(243,353,\1a&H00&)}conquista {\1a&HFF&\t(756,866,\1a&H00&)}grande
+Dialogue: 0,0:00:13.81,0:00:15.92,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H59&)}ou {\1a&HFF&\t(289,399,\1a&H59&)}pequena {\1a&HFF&\t(1174,1284,\1a&H59&)}aconteceu
+Dialogue: 1,0:00:13.81,0:00:15.92,Main,,0,0,0,,{\pos(540,1160)\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H00&)}ou {\1a&HFF&\t(289,399,\1a&H00&)}pequena {\1a&HFF&\t(1174,1284,\1a&H00&)}aconteceu
+Dialogue: 0,0:00:15.92,0:00:16.98,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H59&)}porque {\1a&HFF&\t(504,614,\1a&H59&)}vocês
+Dialogue: 1,0:00:15.92,0:00:16.98,Main,,0,0,0,,{\pos(540,1160)\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H00&)}porque {\1a&HFF&\t(504,614,\1a&H00&)}vocês
+Dialogue: 0,0:00:16.98,0:00:18.44,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H59&)}estiveram {\1a&HFF&\t(761,871,\1a&H59&)}aqui.
+Dialogue: 1,0:00:16.98,0:00:18.44,Main,,0,0,0,,{\pos(540,1160)\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H00&)}estiveram {\1a&HFF&\t(761,871,\1a&H00&)}aqui.
+Dialogue: 0,0:00:18.44,0:00:20.24,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H59&)}Obrigada {\1a&HFF&\t(606,716,\1a&H59&)}a {\1a&HFF&\t(724,834,\1a&H59&)}cada {\1a&HFF&\t(895,1005,\1a&H59&)}aluno,
+Dialogue: 1,0:00:18.44,0:00:20.24,Main,,0,0,0,,{\pos(540,1160)\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H00&)}Obrigada {\1a&HFF&\t(606,716,\1a&H00&)}a {\1a&HFF&\t(724,834,\1a&H00&)}cada {\1a&HFF&\t(895,1005,\1a&H00&)}aluno,
+Dialogue: 0,0:00:20.24,0:00:21.12,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H59&)}a {\1a&HFF&\t(15,125,\1a&H59&)}cada {\1a&HFF&\t(284,394,\1a&H59&)}família
+Dialogue: 1,0:00:20.24,0:00:21.12,Main,,0,0,0,,{\pos(540,1160)\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H00&)}a {\1a&HFF&\t(15,125,\1a&H00&)}cada {\1a&HFF&\t(284,394,\1a&H00&)}família
+Dialogue: 0,0:00:21.12,0:00:22.32,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H59&)}e {\1a&HFF&\t(282,392,\1a&H59&)}a {\1a&HFF&\t(369,479,\1a&H59&)}cada {\1a&HFF&\t(627,737,\1a&H59&)}profissional
+Dialogue: 1,0:00:21.12,0:00:22.32,Main,,0,0,0,,{\pos(540,1160)\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H00&)}e {\1a&HFF&\t(282,392,\1a&H00&)}a {\1a&HFF&\t(369,479,\1a&H00&)}cada {\1a&HFF&\t(627,737,\1a&H00&)}profissional
+Dialogue: 0,0:00:22.32,0:00:23.96,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H59&)}que {\1a&HFF&\t(190,300,\1a&H59&)}fez {\1a&HFF&\t(342,452,\1a&H59&)}parte {\1a&HFF&\t(631,741,\1a&H59&)}desse {\1a&HFF&\t(972,1082,\1a&H59&)}ano.
+Dialogue: 1,0:00:22.32,0:00:23.96,Main,,0,0,0,,{\pos(540,1160)\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H00&)}que {\1a&HFF&\t(190,300,\1a&H00&)}fez {\1a&HFF&\t(342,452,\1a&H00&)}parte {\1a&HFF&\t(631,741,\1a&H00&)}desse {\1a&HFF&\t(972,1082,\1a&H00&)}ano.
+Dialogue: 0,0:00:23.96,0:00:26.00,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H59&)}Venha {\1a&HFF&\t(307,417,\1a&H59&)}fazer {\1a&HFF&\t(623,733,\1a&H59&)}um {\1a&HFF&\t(1059,1169,\1a&H59&)}2027
+Dialogue: 1,0:00:23.96,0:00:26.00,Main,,0,0,0,,{\pos(540,1160)\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H00&)}Venha {\1a&HFF&\t(307,417,\1a&H00&)}fazer {\1a&HFF&\t(623,733,\1a&H00&)}um {\1a&HFF&\t(1059,1169,\1a&H00&)}2027
+Dialogue: 0,0:00:26.00,0:00:27.29,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H59&)}com {\1a&HFF&\t(527,637,\1a&H59&)}a {\1a&HFF&\t(615,725,\1a&H59&)}gente,
+Dialogue: 1,0:00:26.00,0:00:27.29,Main,,0,0,0,,{\pos(540,1160)\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H00&)}com {\1a&HFF&\t(527,637,\1a&H00&)}a {\1a&HFF&\t(615,725,\1a&H00&)}gente,
+Dialogue: 0,0:00:27.29,0:00:27.95,Shadow,,0,0,0,,{\pos(543,1164)\blur3\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H59&)}vem!
+Dialogue: 1,0:00:27.29,0:00:27.95,Main,,0,0,0,,{\pos(540,1160)\fad(0,90)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}{\1a&HFF&\t(0,110,\1a&H00&)}vem!
