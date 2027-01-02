@@ -2,10 +2,12 @@
 
 Transcrito com Whisper e revisado. O .mov tinha ~1 min de tela preta depois
 da fala: cortado em 50,8s e o último quadro fica 2s parado. Legenda Outfit
-Bold abaixo do rosto e quatro motions: o 1º take ("ficando assim /
-nem percebe"), checklist dos sinais, o dente que
+Bold abaixo do rosto e quatro motions: o 1º take (ilustração
+"Efeitos do Bruxismo" no "ficando assim"), checklist dos sinais, o dente que
 encurta/racha com o tempo e a checklist "fique atento se". Sem música e sem
-filtro; só zoom leve nos cortes e alguns closes.
+filtro; só zoom leve nos cortes e alguns closes. Os cliques de teclado
+que vieram no áudio original (12,3s, 20,6s, 27,2s e 42,7s) foram
+silenciados na base (base_clean).
 """
 
 DYN_ROLE_SIZES = {"n": 62, "s": 52, "b": 116}
@@ -93,27 +95,22 @@ DYNAMIC_CHUNKS = [
 MOTIONS = [
     {
         # 1º take: "Sabia que seus dentes podem estar ficando assim enquanto
-        #  você dorme, você nem percebe?"
-        "kind": "signals",
+        #  você dorme, você nem percebe?" — com a ilustração "Efeitos do
+        #  Bruxismo" (enviada) entrando no "assim".
+        "kind": "image",
         "start": 0.0,
+        "enter": "cut",  # o vídeo já abre no motion, sem mostrar a doutora antes
         "end": 5.10,  # sai em círculo por cima da cena seguinte (corte em 4,77s)
         "exit_wipe": 0.35,
-        "switch": 3.55,
-        "phase1": {
-            "label": "ENQUANTO VOCÊ DORME",
-            "icon": "tooth",
-            "spot": 2.10,  # o desgaste aparece em "assim"
-            "line": [(0.00, "Sabia"), (0.50, "que"), (0.60, "seus"), (0.70, "*dentes"),
-                     (1.10, "podem"), (1.30, "estar")],
-            "big": (1.70, "ficando assim"),
-        },
-        "phase2": {
-            "label": "E VOCÊ",
-            "icon": "lost",
-            "lose": 4.00,  # o dente “some”: você nem percebe
-            "line": [(3.60, "nem")],
-            "big": (4.00, "percebe?"),
-        },
+        "label": "BRUXISMO",
+        "label_y": 470, "top_y": 600, "image_y": 1200, "bottom_y": 1660,
+        "line": [(0.00, "Sabia"), (0.50, "que"), (0.60, "seus"), (0.70, "*dentes"),
+                 (1.10, "podem"), (1.30, "estar")],
+        "big": (1.70, "ficando assim"),
+        "image": "assets/bruxismo_efeitos.jpg",
+        "image_at": 2.05,
+        "line2": [(2.40, "enquanto"), (2.70, "você"), (3.10, "*dorme,"), (3.60, "você")],
+        "big2": (3.80, "nem percebe?"),
     },
     {
         # "Acordar com dor de cabeça, sentir o rosto cansado, sentir sensibilidade

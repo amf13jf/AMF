@@ -1303,6 +1303,64 @@ def draw_beforeafter(layer, m, t):
             paste(layer, row, 0, 1780 - 55)
 
 
+@lru_cache(maxsize=None)
+def image_card(path, width):
+    """Foto/ilustração num cartão branco de cantos arredondados, com sombra."""
+    img = Image.open(os.path.join(HERE, path)).convert("RGBA")
+    h = round(img.height * width / img.width)
+    img = img.resize((width, h), Image.LANCZOS)
+    pad, rad = 60, 34
+    card = Image.new("RGBA", (width + 2 * pad, h + 2 * pad), (0, 0, 0, 0))
+    sh = Image.new("L", card.size, 0)
+    ImageDraw.Draw(sh).rounded_rectangle([pad, pad + 14, pad + width, pad + h + 14], rad, fill=70)
+    shadow = Image.new("RGBA", card.size, (90, 40, 45, 0))
+    shadow.putalpha(sh.filter(ImageFilter.GaussianBlur(22)))
+    card.alpha_composite(shadow)
+    mask = Image.new("L", (width, h), 0)
+    ImageDraw.Draw(mask).rounded_rectangle([0, 0, width - 1, h - 1], rad, fill=255)
+    img.putalpha(ImageChops.multiply(img.getchannel("A"), mask))
+    card.alpha_composite(img, (pad, pad))
+    return card
+
+
+def draw_image(layer, m, t):
+    """Ilustração em cartão + texto em cima (linha + palavra grande) e embaixo."""
+    if "label" in m:
+        k = ease_out_cubic((t - m["start"] - 0.1) / 0.4)
+        if k > 0:
+            fnt = font("sans_med", 26)
+            spacing = 8
+            txt = m["label"]
+            total = sum(fnt.getlength(c) for c in txt) + spacing * (len(txt) - 1)
+            row = Image.new("RGBA", (W, 60), (0, 0, 0, 0))
+            d = ImageDraw.Draw(row)
+            x = (W - total) / 2
+            for ch in txt:
+                d.text((x, 40), ch, font=fnt, anchor="ls", fill=WINE + (int(210 * k),))
+                x += fnt.getlength(ch) + spacing
+            paste(layer, row, 0, m.get("label_y", 300) - 40)
+    top = m.get("top_y", 450)
+    draw_word_line(layer, m["line"], t, top, 1.0)
+    if "big" in m:
+        draw_glow_word(layer, m["big"][0], m["big"][1], t, top + 170, 1.0, size=140)
+    it = m["image_at"]
+    k = clamp((t - it) / 0.25)
+    if k > 0:
+        card = image_card(m["image"], m.get("image_w", 1060))
+        sc = 0.86 + 0.14 * ease_out_back((t - it) / 0.55)
+        cw, ch = card.size
+        im = card.resize((max(1, round(cw * sc)), max(1, round(ch * sc))), Image.LANCZOS)
+        if k < 1:
+            im.putalpha(im.getchannel("A").point(lambda v: int(v * k)))
+        cy = m.get("image_y", 1080)
+        paste(layer, im, round((W - im.width) / 2), round(cy - im.height / 2))
+    bot = m.get("bottom_y", 1560)
+    if "line2" in m:
+        draw_word_line(layer, m["line2"], t, bot, 1.0)
+    if "big2" in m:
+        draw_glow_word(layer, m["big2"][0], m["big2"][1], t, bot + 170, 1.0, size=140)
+
+
 OVERLAY_KINDS = {"chat": draw_chat, "question": draw_question, "verdict": draw_verdict,
                  "follow_card": draw_follow_card, "tag": draw_tag}
 
@@ -1316,7 +1374,7 @@ def draw_motion(canvas, t):
             OVERLAY_KINDS[m["kind"]](canvas, m, t)
             return
         layer = motion_background().copy()
-        if m.get("kind", "signals") not in ("checklist", "beforeafter"):
+        if m.get("kind", "signals") not in ("checklist", "beforeafter", "image"):
             draw_dashed_circle(layer, t, ease_in_out((t - t0 - 0.15) / 0.7), 1.0)
         if m.get("kind", "signals") == "counter":
             draw_counter(layer, m, t)
@@ -1326,11 +1384,14 @@ def draw_motion(canvas, t):
             draw_apple(layer, m, t)
         elif m["kind"] == "beforeafter":
             draw_beforeafter(layer, m, t)
+        elif m["kind"] == "image":
+            draw_image(layer, m, t)
         else:
             draw_signals(layer, m, t)
 
         # entrada: revela em círculo a partir do centro; saída: fade
-        k_in = ease_in_out((t - t0) / 0.4)
+        # "enter": "cut" entra já cheio (ex.: motion abrindo o vídeo)
+        k_in = 1.0 if m.get("enter") == "cut" else ease_in_out((t - t0) / 0.4)
         if k_in < 1:
             mask = Image.new("L", (W, H), 0)
             r = k_in * math.hypot(W, H)
